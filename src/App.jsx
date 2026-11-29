@@ -6,17 +6,18 @@ import { AuthProvider } from './context/AuthContext'
 import { BookingProvider } from './context/BookingContext'
 import { getBrand } from './core/brand'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import About from './components/About'
-import Experience from './components/Experience'
-import Gallery from './components/Gallery'
-import Testimonials from './components/Testimonials'
-import Booking from './components/Booking'
 import Footer from './components/Footer'
-import Cursor from './components/Cursor'
+import HomePage from './pages/lavin/HomePage'
+import ExperienciasPage from './pages/lavin/ExperienciasPage'
+import CategoryPage from './pages/lavin/CategoryPage'
+import EstudioPage from './pages/lavin/EstudioPage'
+import AboutPage from './pages/lavin/AboutPage'
+import GiftsPage from './pages/lavin/GiftsPage'
+import ClubPage from './pages/lavin/ClubPage'
+import ContactPage from './pages/lavin/ContactPage'
+import ServicePage from './pages/lavin/ServicePage'
+import './styles/lavin.css'
 import Loader from './components/Loader'
-import ServiceDetail from './components/ServiceDetail'
 import StaffLogin from './components/StaffLogin'
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminProtectedRoute from './components/AdminProtectedRoute'
@@ -53,20 +54,6 @@ import './App.css'
 // Detect brand once at app initialization
 const currentBrand = getBrand()
 
-function HomePage({ setCursorVariant }) {
-  return (
-    <>
-      <Hero setCursorVariant={setCursorVariant} />
-      <Services setCursorVariant={setCursorVariant} />
-      <About />
-      <Gallery />
-      <Experience />
-      <Testimonials />
-      <Booking setCursorVariant={setCursorVariant} />
-    </>
-  )
-}
-
 /**
  * CursorWrapper - Only shows custom cursor on non-staff routes
  */
@@ -78,13 +65,20 @@ function CursorWrapper({ variant }) {
     return null
   }
   
-  return <Cursor variant={variant} />
+  return null
 }
 
 /**
  * NormalAppContent - The standard public UI (confessionbarcelona.com)
  */
 function NormalAppContent({ loading, cursorVariant, setCursorVariant }) {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/staff') || location.pathname.startsWith('/administration')) return
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
   return (
     <div className="app noise-overlay">
       <CursorWrapper variant={cursorVariant} />
@@ -198,16 +192,25 @@ function NormalAppContent({ loading, cursorVariant, setCursorVariant }) {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8 }}
                 >
-                  <Navbar setCursorVariant={setCursorVariant} />
-                  <main>
+                  <div className="lavin-public" id="top">
+                  <Navbar />
+                  <main id="main">
                     <Routes>
-                      <Route path="/" element={<HomePage setCursorVariant={setCursorVariant} />} />
-                      <Route path="/service/:serviceId" element={<ServiceDetail setCursorVariant={setCursorVariant} />} />
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/experiencias" element={<ExperienciasPage />} />
+                      <Route path="/experiencias/:categoryId" element={<CategoryPage />} />
+                      <Route path="/el-estudio" element={<EstudioPage />} />
+                      <Route path="/sobre-nosotros" element={<AboutPage />} />
+                      <Route path="/tarjetas-de-regalo" element={<GiftsPage />} />
+                      <Route path="/club-lavin" element={<ClubPage />} />
+                      <Route path="/contacto" element={<ContactPage />} />
+                      <Route path="/service/:serviceId" element={<ServicePage setCursorVariant={setCursorVariant} />} />
                       <Route path="/work-with-us" element={<WorkWithUs setCursorVariant={setCursorVariant} />} />
                       <Route path="/book-link/:token" element={<StaffLinkBooking />} />
                     </Routes>
                   </main>
-                  <Footer setCursorVariant={setCursorVariant} />
+                  <Footer />
+                  </div>
                 </motion.div>
               }
             />

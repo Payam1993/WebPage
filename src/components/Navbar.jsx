@@ -1,397 +1,178 @@
-import { useState, useEffect } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import './Navbar.css'
+import { useLavinCopy } from '../lavin/copy'
 
-const Navbar = ({ setCursorVariant }) => {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isLangOpen, setIsLangOpen] = useState(false)
-  const { language, changeLanguage, t } = useLanguage()
-  const navigate = useNavigate()
+const languages = [
+  { code: 'es', name: 'Español' },
+  { code: 'en', name: 'English' },
+  { code: 'ca', name: 'Català' },
+]
+
+const Navbar = () => {
+  const { language, changeLanguage } = useLanguage()
+  const copy = useLavinCopy(language)
   const location = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
+  const menuRef = useRef(null)
+  const toggleRef = useRef(null)
+  const menuId = useId()
+
+  const links = [
+    { to: '/experiencias', label: copy.nav.experiencias },
+    { to: '/el-estudio', label: copy.nav.estudio },
+    { to: '/sobre-nosotros', label: copy.nav.about },
+    { to: '/tarjetas-de-regalo', label: copy.nav.gifts },
+    { to: '/club-lavin', label: copy.nav.club },
+  ]
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close drawer on route change and lock body scroll while open
   useEffect(() => {
-    setIsMenuOpen(false)
-    setIsLangOpen(false)
+    setOpen(false)
+    setLangOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
-    if (!isMenuOpen) {
-      document.body.classList.remove('mobile-menu-open')
-      return undefined
-    }
-    document.body.classList.add('mobile-menu-open')
-    return () => document.body.classList.remove('mobile-menu-open')
-  }, [isMenuOpen])
+    if (!open) return undefined
+    const previous = document.activeElement
+    const panel = menuRef.current
+    const focusable = panel?.querySelectorAll('a, button')
+    focusable?.[0]?.focus()
 
-  const closeMenu = () => setIsMenuOpen(false)
-
-  const handleNavClick = (e, sectionId) => {
-    e.preventDefault()
-    closeMenu()
-
-    if (location.pathname !== '/') {
-      // Navigate to home page first, then scroll to section
-      navigate('/')
-      // Wait for navigation and then scroll
-      setTimeout(() => {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' })
-        }
-      }, 100)
-    } else {
-      // Already on home page, just scroll
-      const element = document.getElementById(sectionId)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+      if (event.key !== 'Tab' || !focusable?.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
-  }
-
-  const navLinks = [
-    { name: t.nav.services, href: '#services' },
-    { name: t.nav.about, href: '#about' },
-    { name: t.nav.gallery, href: '#gallery' },
-    { name: t.nav.experience, href: '#experience' },
-    { name: t.nav.testimonials, href: '#testimonials' },
-    { name: t.nav.address, href: '#booking' },
-  ]
-
-  const languages = [
-    { 
-      code: 'en', 
-      name: 'English', 
-      flag: (
-        <svg viewBox="0 0 60 30" className="flag-icon">
-          <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
-          <path d="M0,0 v30 h60 v-30 z" fill="#00247d"/>
-          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6"/>
-          <path d="M0,0 L60,30 M60,0 L0,30" clipPath="url(#t)" stroke="#cf142b" strokeWidth="4"/>
-          <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10"/>
-          <path d="M30,0 v30 M0,15 h60" stroke="#cf142b" strokeWidth="6"/>
-        </svg>
-      )
-    },
-    { 
-      code: 'es', 
-      name: 'Español', 
-      flag: (
-        <svg viewBox="0 0 750 500" className="flag-icon">
-          <rect width="750" height="500" fill="#c60b1e"/>
-          <rect width="750" height="250" y="125" fill="#ffc400"/>
-        </svg>
-      )
-    },
-    { 
-      code: 'ca', 
-      name: 'Català', 
-      flag: (
-        <svg viewBox="0 0 810 540" className="flag-icon">
-          <rect width="810" height="540" fill="#FCDD09"/>
-          <path stroke="#DA121A" strokeWidth="60" d="M0,90H810 M0,210H810 M0,330H810 M0,450H810"/>
-        </svg>
-      )
-    },
-  ]
-
-  const currentLang = languages.find(l => l.code === language)
-
-  const menuVariants = {
-    closed: {
-      x: '100%',
-      transition: { type: 'tween', duration: 0.5, ease: [0.4, 0, 0.2, 1] }
-    },
-    open: {
-      x: 0,
-      transition: { type: 'tween', duration: 0.5, ease: [0.4, 0, 0.2, 1] }
+    document.addEventListener('keydown', onKey)
+    document.body.classList.add('lavin-menu-open')
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.classList.remove('lavin-menu-open')
+      if (previous instanceof HTMLElement) previous.focus()
     }
-  }
-
-  const linkVariants = {
-    closed: { x: 50, opacity: 0 },
-    open: (i) => ({
-      x: 0,
-      opacity: 1,
-      transition: { delay: 0.3 + i * 0.1, duration: 0.5 }
-    })
-  }
+  }, [open])
 
   return (
-    <>
-      <motion.nav 
-        className={`navbar ${isScrolled ? 'scrolled' : ''}`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <div className="navbar-container">
-          <Link 
-            to="/" 
-            className="navbar-logo"
-            onMouseEnter={() => setCursorVariant('hover')}
-            onMouseLeave={() => setCursorVariant('default')}
+    <header className={`site-header ${scrolled || open ? 'is-solid' : ''}`}>
+      <div className="site-header-bar">
+        <Link to="/" className="site-logo" aria-label="Lavin, inicio">
+          <img src="/lavin/logo.png" alt="" width="720" height="220" />
+        </Link>
+
+        <nav className="site-nav" aria-label="Principal">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="site-tools">
+          <div className="lang-wrap">
+            <button
+              type="button"
+              className="lang-button"
+              aria-expanded={langOpen}
+              aria-haspopup="listbox"
+              aria-label={copy.nav.language}
+              onClick={() => setLangOpen((value) => !value)}
+            >
+              <span className="lang-flag" aria-hidden="true">
+                {language === 'en' ? 'EN' : language === 'ca' ? 'CA' : 'ES'}
+              </span>
+              <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </button>
+            {langOpen && (
+              <ul className="lang-menu" role="listbox" aria-label={copy.nav.language}>
+                {languages.map((item) => (
+                  <li key={item.code}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={language === item.code}
+                      className={language === item.code ? 'is-active' : ''}
+                      onClick={() => {
+                        changeLanguage(item.code)
+                        setLangOpen(false)
+                      }}
+                    >
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className={`menu-button${open ? ' is-open' : ''}`}
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? copy.nav.close : copy.nav.menu}
+            onClick={() => setOpen((value) => !value)}
           >
-            <span className="logo-main">Lavin</span>
-          </Link>
-
-          <ul className="navbar-links">
-            {/* Services link */}
-            <li>
-              <a 
-                href={navLinks[0].href}
-                className="nav-link animated-underline"
-                onClick={(e) => handleNavClick(e, navLinks[0].href.replace('#', ''))}
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                {navLinks[0].name}
-              </a>
-            </li>
-
-            {/* Work With Us - right after Services */}
-            <li>
-              <Link 
-                to="/work-with-us"
-                className="nav-link animated-underline"
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                {t.nav.workWithUs}
-              </Link>
-            </li>
-
-            {/* Rest of nav links */}
-            {navLinks.slice(1).map((link, index) => (
-              <li key={index + 1}>
-                <a 
-                  href={link.href}
-                  className="nav-link animated-underline"
-                  onClick={(e) => handleNavClick(e, link.href.replace('#', ''))}
-                  onMouseEnter={() => setCursorVariant('hover')}
-                  onMouseLeave={() => setCursorVariant('default')}
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-            
-            {/* Language Selector */}
-            <li className="lang-selector-wrapper">
-              <button 
-                className="lang-selector"
-                onClick={() => setIsLangOpen(!isLangOpen)}
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                <span className="lang-flag">{currentLang?.flag}</span>
-                <span className="lang-code">{language.toUpperCase()}</span>
-                <svg 
-                  className={`lang-arrow ${isLangOpen ? 'open' : ''}`}
-                  width="12" 
-                  height="12" 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="2"
-                >
-                  <path d="M6 9l6 6 6-6"/>
-                </svg>
-              </button>
-              
-              <AnimatePresence>
-                {isLangOpen && (
-                  <motion.div 
-                    className="lang-dropdown"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        className={`lang-option ${language === lang.code ? 'active' : ''}`}
-                        onClick={() => {
-                          changeLanguage(lang.code)
-                          setIsLangOpen(false)
-                        }}
-                        onMouseEnter={() => setCursorVariant('hover')}
-                        onMouseLeave={() => setCursorVariant('default')}
-                      >
-                        <span className="lang-flag">{lang.flag}</span>
-                        <span className="lang-name">{lang.name}</span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </li>
-
-            {/* Staff Sign In Button */}
-            <li>
-              <Link 
-                to="/staff"
-                className="btn btn-staff"
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                {t.nav.staffSignIn}
-              </Link>
-            </li>
-          </ul>
-
-          <button 
-            className={`menu-toggle ${isMenuOpen ? 'open' : ''}`}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            onMouseEnter={() => setCursorVariant('hover')}
-            onMouseLeave={() => setCursorVariant('default')}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMenuOpen}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
+            <span />
+            <span />
+            <span />
           </button>
         </div>
-      </motion.nav>
+      </div>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <>
-            <motion.div 
-              className="menu-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={closeMenu}
-            />
-            <motion.div 
-              className="mobile-menu"
-              variants={menuVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation menu"
-            >
-              <div className="mobile-menu-content">
-                {/* Mobile Language Selector */}
-                <div className="mobile-lang-selector">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      type="button"
-                      className={`mobile-lang-btn ${language === lang.code ? 'active' : ''}`}
-                      onClick={() => changeLanguage(lang.code)}
-                    >
-                      <span className="lang-flag">{lang.flag}</span>
-                      <span>{lang.code.toUpperCase()}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <ul className="mobile-menu-links">
-                  {/* Services */}
-                  <motion.li 
-                    variants={linkVariants}
-                    custom={0}
-                    initial="closed"
-                    animate="open"
-                  >
-                    <a 
-                      href={navLinks[0].href}
-                      onClick={(e) => handleNavClick(e, navLinks[0].href.replace('#', ''))}
-                      onMouseEnter={() => setCursorVariant('hover')}
-                      onMouseLeave={() => setCursorVariant('default')}
-                    >
-                      {navLinks[0].name}
-                    </a>
-                  </motion.li>
-
-                  {/* Work With Us - right after Services */}
-                  <motion.li 
-                    variants={linkVariants}
-                    custom={1}
-                    initial="closed"
-                    animate="open"
-                  >
-                    <Link 
-                      to="/work-with-us"
-                      onClick={closeMenu}
-                      onMouseEnter={() => setCursorVariant('hover')}
-                      onMouseLeave={() => setCursorVariant('default')}
-                    >
-                      {t.nav.workWithUs}
-                    </Link>
-                  </motion.li>
-
-                  {/* Rest of nav links */}
-                  {navLinks.slice(1).map((link, i) => (
-                    <motion.li 
-                      key={i + 2}
-                      variants={linkVariants}
-                      custom={i + 2}
-                      initial="closed"
-                      animate="open"
-                    >
-                      <a 
-                        href={link.href}
-                        onClick={(e) => handleNavClick(e, link.href.replace('#', ''))}
-                        onMouseEnter={() => setCursorVariant('hover')}
-                        onMouseLeave={() => setCursorVariant('default')}
-                      >
-                        {link.name}
-                      </a>
-                    </motion.li>
-                  ))}
-
-                  {/* Staff Sign In */}
-                  <motion.li 
-                    variants={linkVariants}
-                    custom={navLinks.length + 1}
-                    initial="closed"
-                    animate="open"
-                  >
-                    <Link 
-                      to="/staff"
-                      className="mobile-staff-link"
-                      onClick={closeMenu}
-                      onMouseEnter={() => setCursorVariant('hover')}
-                      onMouseLeave={() => setCursorVariant('default')}
-                    >
-                      {t.nav.staffSignIn}
-                    </Link>
-                  </motion.li>
-                </ul>
-                
-                <motion.div 
-                  className="mobile-menu-footer"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.45 }}
-                >
-                  <p>{t.nav.location}</p>
-                  <a href="tel:+34691846476">+34 691 846 476</a>
-                </motion.div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+      {open && (
+        <div className="mobile-panel" id={menuId} ref={menuRef} role="dialog" aria-modal="true" aria-label={copy.nav.menu}>
+          <nav>
+            {links.map((link) => (
+              <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)}>
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="mobile-langs">
+            {languages.map((item) => (
+              <button
+                key={item.code}
+                type="button"
+                className={language === item.code ? 'is-active' : ''}
+                onClick={() => changeLanguage(item.code)}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <Link to="/contacto" className="mobile-book" onClick={() => setOpen(false)}>
+            {copy.home.cta}
+          </Link>
+        </div>
+      )}
+    </header>
   )
 }
 
