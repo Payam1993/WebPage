@@ -186,12 +186,7 @@ function NormalAppContent({ loading, cursorVariant, setCursorVariant }) {
             <Route 
               path="/*" 
               element={
-                <motion.div
-                  key="main"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8 }}
-                >
+                <div key="main">
                   <div className="lavin-public" id="top">
                   <Navbar />
                   <main id="main">
@@ -211,7 +206,7 @@ function NormalAppContent({ loading, cursorVariant, setCursorVariant }) {
                   </main>
                   <Footer />
                   </div>
-                </motion.div>
+                </div>
               }
             />
           </Routes>
@@ -363,10 +358,11 @@ function EroticAppContent({ loading, setCursorVariant }) {
 }
 
 function AppContent() {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(currentBrand === 'erotic')
   const [cursorVariant, setCursorVariant] = useState('default')
 
   useEffect(() => {
+    if (currentBrand !== 'erotic') return undefined
     const timer = setTimeout(() => {
       setLoading(false)
     }, 2500)

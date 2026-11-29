@@ -2,7 +2,7 @@ export const studio = {
   phoneDisplay: '+34 691 846 476',
   phoneTel: '+34691846476',
   whatsapp: 'https://wa.me/34691846476',
-  email: 'confessionbarcelona@gmail.com',
+  email: 'lavinmasajebcn@gmail.com',
   address: ['Gran Vía de las Corts Catalanes 649', '08010 Barcelona'],
   maps: 'https://www.google.com/maps/search/?api=1&query=Gran+Via+de+las+Corts+Catalanes+649%2C+08010+Barcelona',
   hours: {

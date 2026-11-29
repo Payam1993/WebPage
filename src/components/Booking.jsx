@@ -79,7 +79,7 @@ const Booking = ({ setCursorVariant }) => {
               </div>
               <div className="detail-text">
                 <span className="detail-label">{t.booking.email}</span>
-                <span className="detail-value">confessionbarcelona@gmail.com</span>
+                <span className="detail-value">lavinmasajebcn@gmail.com</span>
               </div>
             </div>
           </div>

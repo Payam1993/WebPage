@@ -3,6 +3,7 @@ const pack = (es, en, ca) => ({ es, en, ca })
 export const lavinCopy = {
   es: {
     nav: {
+      home: 'Inicio',
       experiencias: 'Experiencias',
       estudio: 'El Estudio',
       about: 'Sobre Nosotros',
@@ -138,6 +139,7 @@ export const lavinCopy = {
   },
   en: {
     nav: {
+      home: 'Home',
       experiencias: 'Experiences',
       estudio: 'The Studio',
       about: 'About',
@@ -273,6 +275,7 @@ export const lavinCopy = {
   },
   ca: {
     nav: {
+      home: 'Inici',
       experiencias: 'Experiències',
       estudio: 'L’Estudi',
       about: 'Sobre nosaltres',

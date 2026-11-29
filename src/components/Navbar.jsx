@@ -21,6 +21,7 @@ const Navbar = () => {
   const menuId = useId()
 
   const links = [
+    { to: '/', label: copy.nav.home, end: true },
     { to: '/experiencias', label: copy.nav.experiencias },
     { to: '/el-estudio', label: copy.nav.estudio },
     { to: '/sobre-nosotros', label: copy.nav.about },
@@ -84,6 +85,7 @@ const Navbar = () => {
             <NavLink
               key={link.to}
               to={link.to}
+              end={link.end}
               className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
             >
               {link.label}
