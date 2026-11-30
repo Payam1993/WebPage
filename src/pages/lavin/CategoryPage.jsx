@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
-import { useBooking } from '../../context/BookingContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { aromas, getCategory, pick, priceLabel, servicesFor } from '../../lavin/catalog'
 import { whatsappLink } from '../../lavin/studio'
@@ -13,12 +12,51 @@ const sectionOrder = {
   'tratamientos-corporales': ['body'],
 }
 
+const AromaMark = ({ id }) => {
+  if (id === 'rosemary') {
+    return (
+      <svg className="aroma-mark" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+        <path d="M40 70V18" />
+        <path d="M40 28c-8 2-14 8-16 16" />
+        <path d="M40 34c8 1 15 7 17 15" />
+        <path d="M40 42c-9 1-16 7-18 15" />
+        <path d="M40 46c8 2 14 8 15 16" />
+        <path d="M28 22c4 6 8 8 12 8s8-2 12-8" />
+        <path d="M32 14c3 4 6 6 8 6s5-2 8-6" />
+      </svg>
+    )
+  }
+  if (id === 'cinnamon') {
+    return (
+      <svg className="aroma-mark" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+        <circle cx="34" cy="40" r="16" />
+        <circle cx="34" cy="40" r="5" />
+        <path d="M34 24v6M34 50v6M18 40h6M44 40h6" />
+        <path d="M48 28c8 4 12 12 10 20" />
+        <path d="M54 26c8 5 11 14 8 22" />
+        <path d="M46 52c6 6 8 12 6 18" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="aroma-mark" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <path d="M28 68c8-10 10-22 8-36" />
+      <path d="M36 32c-2-8 0-16 6-22 2 8 1 16-2 22" />
+      <path d="M34 40c-6-4-8-12-6-18 6 2 10 8 10 16" />
+      <path d="M38 48c-7-2-12-8-12-16 7 1 12 7 13 15" />
+      <path d="M46 66c2-12-2-24-10-34" />
+      <circle cx="54" cy="50" r="6" />
+      <circle cx="54" cy="50" r="2" />
+      <path d="M54 44c2-6 6-8 10-8" />
+    </svg>
+  )
+}
+
 const CategoryPage = () => {
   const { categoryId } = useParams()
   const location = useLocation()
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
-  const { openBookingModal } = useBooking()
   const category = getCategory(categoryId)
   const items = servicesFor(categoryId)
 
@@ -54,6 +92,7 @@ const CategoryPage = () => {
   })).filter((group) => group.items.length)
 
   const inquireText = categoryId === 'complementos' ? copy.category.inquireExtra : copy.category.inquire
+  const chapter = Number.parseInt(category.order, 10)
 
   return (
     <>
@@ -86,49 +125,49 @@ const CategoryPage = () => {
           </div>
         )}
 
-        {groups.map((group) => (
+        {groups.map((group, index) => (
           <div key={group.section} id={group.section === 'couple' ? 'para-dos' : group.section} className="service-group">
-            <h2>{group.title}</h2>
+            <div className="service-group-head">
+              <h2>
+                <span className="section-index">{chapter}.{index + 1}</span>
+                {group.title}
+              </h2>
+              <span className="section-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </div>
             <ul>
               {group.items.map((service) => (
-                <li key={service.id} id={service.id} className="treatment">
-                  <Link to={`/service/${service.id}`} className="treatment-photo">
-                    <img src={service.image} alt="" width="1000" height="1000" loading="lazy" />
+                <li key={service.id} id={service.id}>
+                  <Link to={`/service/${service.id}`} className="treatment">
+                    <span className="treatment-photo">
+                      <img src={service.image} alt="" width="1000" height="1000" loading="lazy" />
+                    </span>
+                    <span className="treatment-copy">
+                      <h3>{service.name}</h3>
+                      <p className="treatment-sub">{pick(service.subtitle, language)}</p>
+                      <p>{pick(service.description, language)}</p>
+                      <ul className="price-list">
+                        {service.prices.map((entry) => (
+                          <li key={`${entry.minutes}-${entry.amount}`}>
+                            {priceLabel(entry, service, language)}
+                            {entry.pack && (
+                              <span>
+                                {' '}· {copy.category.pack} — {entry.pack.amount} €
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </span>
+                    <span className="card-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </span>
                   </Link>
-                  <div>
-                    <h3>
-                      <Link to={`/service/${service.id}`}>{service.name}</Link>
-                    </h3>
-                    <p className="treatment-sub">{pick(service.subtitle, language)}</p>
-                    <p>{pick(service.description, language)}</p>
-                    <ul className="price-list">
-                      {service.prices.map((entry) => (
-                        <li key={`${entry.minutes}-${entry.amount}`}>
-                          {priceLabel(entry, service, language)}
-                          {entry.pack && (
-                            <span>
-                              {' '}· {copy.category.pack} — {entry.pack.amount} €
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="treatment-actions">
-                      <button
-                        type="button"
-                        className="gold-pill dark"
-                        onClick={() => openBookingModal({
-                          name: service.name,
-                          duration: service.prices.find((entry) => entry.minutes)?.minutes || 60,
-                        })}
-                      >
-                        {copy.category.reserve}
-                      </button>
-                      <Link className="text-link" to={`/tarjetas-de-regalo?servicio=${service.id}`}>
-                        {copy.category.gift}
-                      </Link>
-                    </div>
-                  </div>
                 </li>
               ))}
             </ul>
@@ -139,11 +178,11 @@ const CategoryPage = () => {
 
         {categoryId === 'rituales-faciales' && (
           <div className="aroma-block">
-            <h2>{copy.category.aromaTitle}</h2>
+            <h2><span>{copy.category.aromaTitle}</span></h2>
             <ul>
               {aromas.map((aroma) => (
                 <li key={aroma.id}>
-                  <img src={aroma.image} alt="" width="800" height="533" loading="lazy" />
+                  <AromaMark id={aroma.id} />
                   <strong>{aroma.name}</strong>
                   <span>{pick(aroma.note, language)}</span>
                 </li>

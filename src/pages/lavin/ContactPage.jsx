@@ -1,12 +1,10 @@
 import { useLanguage } from '../../context/LanguageContext'
-import { useBooking } from '../../context/BookingContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { studio } from '../../lavin/studio'
+import { reserveWhatsapp, studio } from '../../lavin/studio'
 
 const ContactPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
-  const { openBookingModal } = useBooking()
 
   return (
     <>
@@ -26,9 +24,9 @@ const ContactPage = () => {
             <span className="italic">{copy.contact.titleB}</span>
           </h1>
           <p className="hero-lead">{copy.contact.lead}</p>
-          <button type="button" className="gold-pill" onClick={() => openBookingModal()}>
+          <a className="gold-pill" href={reserveWhatsapp(language)} target="_blank" rel="noopener noreferrer">
             {copy.contact.book}
-          </button>
+          </a>
         </div>
       </section>
       <section className="contact-grid">

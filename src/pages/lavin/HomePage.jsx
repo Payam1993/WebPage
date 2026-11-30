@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
-import { useBooking } from '../../context/BookingContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { categories } from '../../lavin/catalog'
+import { reserveWhatsapp } from '../../lavin/studio'
 
 const HomePage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
-  const { openBookingModal } = useBooking()
   const preview = categories.slice(0, 3)
 
   return (
@@ -29,10 +28,10 @@ const HomePage = () => {
             <span className="italic">{copy.home.titleB}</span>
           </h1>
           <p className="hero-lead">{copy.home.lead}</p>
-          <button type="button" className="gold-pill" onClick={() => openBookingModal()}>
+          <a className="gold-pill" href={reserveWhatsapp(language)} target="_blank" rel="noopener noreferrer">
             {copy.home.cta}
             <span aria-hidden="true">→</span>
-          </button>
+          </a>
         </div>
 
         <div className="highlights">

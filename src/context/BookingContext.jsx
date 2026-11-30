@@ -2,8 +2,8 @@ import { createContext, useContext, useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from './LanguageContext'
 import { publicAPI } from '../services/dataService'
-import { getDateFromToday } from '../utils/dates'
 import AvailabilityCalendar from '../components/AvailabilityCalendar'
+import { reserveWhatsapp } from '../lavin/studio'
 import '../components/Booking.css'
 
 const BookingContext = createContext()
@@ -17,7 +17,7 @@ export const useBooking = () => {
 }
 
 export const BookingProvider = ({ children }) => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   
   // Modal state
   const [showBookingModal, setShowBookingModal] = useState(false)
@@ -113,25 +113,7 @@ export const BookingProvider = ({ children }) => {
   }
 
   const openBookingModal = (serviceInfo = null) => {
-    setPreselectedService(serviceInfo)
-    setSubmitSuccess(false)
-    setSubmitError(null)
-    // Set default date to tomorrow (local)
-    const dateStr = getDateFromToday(1)
-    setFormData({
-      clientName: '',
-      clientPhone: '',
-      serviceId: serviceInfo?.id || '',
-      serviceName: serviceInfo?.name || '',
-      centerId: '',
-      centerName: '',
-      roomId: '',
-      roomName: '',
-      date: dateStr,
-      reservedTime: '',
-      durationMinutes: serviceInfo?.duration || 60,
-    })
-    setShowBookingModal(true)
+    window.open(reserveWhatsapp(language, serviceInfo?.name), '_blank', 'noopener,noreferrer')
   }
 
   const closeBookingModal = () => {

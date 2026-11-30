@@ -627,6 +627,13 @@ body.lavin-menu-open {
   padding: 3.5rem 6vw 5rem;
 }
 
+.catalog-list {
+  background-color: #f6ead4;
+  background-image: url(/lavin/botanical.webp);
+  background-size: cover;
+  background-position: center;
+}
+
 .back-row {
   margin-bottom: 1.5rem;
 }
@@ -644,9 +651,46 @@ body.lavin-menu-open {
   scroll-margin-top: 110px;
 }
 
-.service-group h2 {
-  margin-bottom: 1.25rem;
+.service-group-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.service-group-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
   font-style: italic;
+  font-size: clamp(1.7rem, 2.2vw, 2.15rem);
+}
+
+.section-index {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--lavin-gold-deep);
+}
+
+.section-plus {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--lavin-gold-deep);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--lavin-gold-deep);
+  flex: none;
+}
+
+.section-plus svg,
+.card-arrow svg {
+  width: 14px;
+  height: 14px;
 }
 
 .service-group ul,
@@ -657,37 +701,71 @@ body.lavin-menu-open {
   padding: 0;
 }
 
-.treatment {
+.service-group ul {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid rgba(36, 24, 15, 0.12);
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem 1.25rem;
+}
+
+.service-group li {
   scroll-margin-top: 110px;
 }
 
-.treatment img,
-.treatment-photo img {
-  width: 100%;
-  aspect-ratio: 1;
+.treatment {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  gap: 0.85rem 0.9rem;
+  align-items: start;
+  height: 100%;
+  padding: 0.8rem;
+  border: 1px solid rgba(196, 148, 84, 0.7);
+  border-radius: 16px;
+  background: rgba(255, 248, 236, 0.82);
+  color: var(--lavin-ink);
+}
+
+.treatment-photo img,
+.treatment img {
+  width: 148px;
+  height: 148px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 12px;
+}
+
+.treatment-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 148px;
 }
 
 .treatment h3 {
-  font-size: clamp(1.7rem, 2vw, 2.2rem);
-  margin-bottom: 0.25rem;
-}
-
-.treatment h3 a {
-  color: inherit;
+  font-size: clamp(1.2rem, 1.4vw, 1.45rem);
+  line-height: 1.15;
+  margin-bottom: 0.2rem;
 }
 
 .treatment-sub {
   font-family: var(--font-serif);
   font-style: italic;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.45rem;
   color: #5c4632;
+}
+
+.treatment-copy > p:not(.treatment-sub) {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.card-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--lavin-gold-deep);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--lavin-gold-deep);
+  flex: none;
 }
 
 .price-list {
@@ -697,6 +775,12 @@ body.lavin-menu-open {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
+}
+
+.treatment .price-list {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.7rem;
 }
 
 .treatment-actions {
@@ -719,18 +803,44 @@ body.lavin-menu-open {
   margin-bottom: 2rem;
 }
 
+.aroma-block {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+}
+
+.aroma-block h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.aroma-block h2::before,
+.aroma-block h2::after {
+  content: "";
+  width: 72px;
+  height: 1px;
+  background: rgba(196, 148, 84, 0.8);
+}
+
 .aroma-block ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+  text-align: center;
 }
 
-.aroma-block img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 0.6rem;
+.aroma-mark {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 0.55rem;
+  color: #8c6a3d;
 }
 
 .aroma-block strong,
@@ -742,6 +852,12 @@ body.lavin-menu-open {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 500;
+}
+
+.aroma-block span {
+  color: #5c4632;
+  font-family: var(--font-serif);
+  font-style: italic;
 }
 
 .room-grid {
@@ -931,8 +1047,7 @@ body.lavin-menu-open {
   .preview-grid,
   .room-grid,
   .contact-grid,
-  .footer-grid,
-  .aroma-block ul {
+  .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
   .about-layout {
@@ -984,10 +1099,22 @@ body.lavin-menu-open {
   .room-grid,
   .contact-grid,
   .footer-grid,
-  .gallery-block ul,
-  .aroma-block ul,
-  .treatment {
+  .gallery-block ul {
     grid-template-columns: 1fr;
+  }
+  .service-group ul {
+    grid-template-columns: 1fr;
+  }
+  .treatment {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+  }
+  .treatment-photo img,
+  .treatment img {
+    width: 112px;
+    height: 112px;
+  }
+  .treatment-copy {
+    min-height: 112px;
   }
   .exp-card {
     grid-template-columns: 96px 1fr auto;

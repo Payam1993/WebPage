@@ -1,15 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
-import { useBooking } from '../../context/BookingContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { getCategory, getService, pick, priceLabel } from '../../lavin/catalog'
+import { reserveWhatsapp } from '../../lavin/studio'
 import ServiceDetail from '../../components/ServiceDetail'
 
 const ServicePage = ({ setCursorVariant }) => {
   const { serviceId } = useParams()
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
-  const { openBookingModal } = useBooking()
   const service = getService(serviceId)
 
   if (!service) {
@@ -17,7 +16,6 @@ const ServicePage = ({ setCursorVariant }) => {
   }
 
   const category = getCategory(service.category)
-  const bookable = service.prices.find((entry) => entry.minutes)
 
   return (
     <article className="service-page">
@@ -50,16 +48,14 @@ const ServicePage = ({ setCursorVariant }) => {
         </ul>
         {category?.disclaimer && <p className="disclaimer">{pick(category.disclaimer, language)}</p>}
         <div className="treatment-actions">
-          <button
-            type="button"
+          <a
             className="gold-pill dark"
-            onClick={() => openBookingModal({
-              name: service.name,
-              duration: bookable?.minutes || 60,
-            })}
+            href={reserveWhatsapp(language, service.name)}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {copy.service.reserve}
-          </button>
+          </a>
           <Link className="text-link" to={`/tarjetas-de-regalo?servicio=${service.id}`}>
             {copy.service.gift}
           </Link>

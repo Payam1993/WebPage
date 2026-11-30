@@ -17,3 +17,19 @@ export function whatsappLink(text) {
   if (!text) return base
   return `${base}?text=${encodeURIComponent(text)}`
 }
+
+export function reserveWhatsapp(language, serviceName) {
+  const name = serviceName ? String(serviceName).trim() : ''
+  const messages = {
+    es: name
+      ? `Hola, me gustaría reservar ${name} en Lavin.`
+      : 'Hola, me gustaría reservar una experiencia en Lavin.',
+    en: name
+      ? `Hello, I would like to book ${name} at Lavin.`
+      : 'Hello, I would like to book an experience at Lavin.',
+    ca: name
+      ? `Hola, m'agradaria reservar ${name} a Lavin.`
+      : "Hola, m'agradaria reservar una experiència a Lavin.",
+  }
+  return whatsappLink(messages[language] || messages.es)
+}
