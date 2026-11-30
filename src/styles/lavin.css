@@ -689,7 +689,8 @@ body.lavin-menu-open {
 }
 
 .service-group {
-  margin-bottom: 3rem;
+  max-width: 1300px;
+  margin: 0 auto 1.5rem;
   scroll-margin-top: 110px;
 }
 
@@ -697,7 +698,7 @@ body.lavin-menu-open {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.75rem;
 }
 
 .service-group-head h2 {
@@ -746,7 +747,8 @@ body.lavin-menu-open {
 .service-group ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.15rem 1.25rem;
+  gap: 16px;
+  align-items: stretch;
 }
 
 .service-group li {
@@ -754,24 +756,32 @@ body.lavin-menu-open {
 }
 
 .treatment {
-  display: grid;
-  grid-template-columns: minmax(168px, 42%) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  gap: 0.75rem 0.95rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: 0.85rem;
+  padding: 16px;
   border: 1px solid rgba(176, 132, 72, 0.85);
   border-radius: 14px;
   background: #fbf6ec;
   color: var(--lavin-ink);
 }
 
+.treatment-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas:
+    "photo heading"
+    "photo desc"
+    "photo options";
+  column-gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
 .treatment-photo {
   display: block;
-  grid-column: 1;
-  grid-row: 1;
-  align-self: stretch;
+  grid-area: photo;
+  min-height: 0;
   height: 100%;
 }
 
@@ -779,43 +789,47 @@ body.lavin-menu-open {
 .treatment img {
   width: 100%;
   height: 100%;
-  min-height: 156px;
   object-fit: cover;
   border-radius: 10px;
 }
 
-.treatment-copy {
-  display: flex;
-  flex-direction: column;
-  grid-column: 2;
-  grid-row: 1;
+.treatment-heading {
+  grid-area: heading;
   min-width: 0;
+}
+
+.treatment h3,
+.treatment p {
+  margin: 0;
 }
 
 .treatment h3 {
   font-size: clamp(1.25rem, 1.5vw, 1.55rem);
   line-height: 1.1;
-  margin-bottom: 0.15rem;
 }
 
-.treatment-sub {
-  font-family: var(--font-serif);
-  font-style: italic;
-  margin-bottom: 0.4rem;
-  color: #a6843f;
-}
-
-.treatment-copy > p:not(.treatment-sub) {
+.treatment .treatment-desc {
+  grid-area: desc;
+  min-width: 0;
+  margin-top: 0.4rem;
   font-size: 0.9rem;
   line-height: 1.4;
+}
+
+.treatment .treatment-sub {
+  margin-top: 0.2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #a6843f;
 }
 
 .duration-options {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
+  grid-area: options;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .duration-options button {
@@ -843,12 +857,13 @@ body.lavin-menu-open {
 }
 
 .treatment-foot {
-  grid-column: 1 / -1;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.15rem;
+  gap: 8px 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(176, 132, 72, 0.4);
 }
 
 .treatment-rate {
@@ -868,13 +883,6 @@ body.lavin-menu-open {
   color: #8a6840;
   font-family: var(--font-sans);
   font-size: 12px;
-}
-
-.card-book {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
 }
 
 .qty {
@@ -1193,6 +1201,66 @@ body.lavin-menu-open {
   --color-gold: #ddb46b;
 }
 
+@media (max-width: 900px) {
+  .service-group ul {
+    grid-template-columns: 1fr;
+  }
+
+  .treatment-main {
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-areas:
+      "photo heading"
+      "desc desc"
+      "options options";
+    row-gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .treatment-photo img,
+  .treatment img {
+    width: 108px;
+    height: 108px;
+    aspect-ratio: 1;
+  }
+
+  .treatment .treatment-desc,
+  .duration-options {
+    margin-top: 0;
+  }
+
+  .duration-options button,
+  .qty,
+  .reserve-bar {
+    min-height: 44px;
+  }
+
+  .qty button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .treatment-foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rate qty"
+      "reserve reserve";
+  }
+
+  .treatment-rate {
+    grid-area: rate;
+  }
+
+  .qty {
+    grid-area: qty;
+    justify-self: end;
+  }
+
+  .reserve-bar {
+    grid-area: reserve;
+    width: 100%;
+  }
+}
+
 @media (max-width: 1100px) {
   .site-nav { display: none; }
   .menu-button { display: block; }
@@ -1257,28 +1325,6 @@ body.lavin-menu-open {
   }
   .service-group ul {
     grid-template-columns: 1fr;
-  }
-  .treatment {
-    grid-template-columns: 118px minmax(0, 1fr);
-  }
-  .treatment-photo img,
-  .treatment img {
-    height: 118px;
-    min-height: 0;
-  }
-  .duration-options button {
-    min-width: 62px;
-    padding: 0.28rem 0.4rem;
-    font-size: 12px;
-  }
-  .treatment-foot {
-    flex-wrap: wrap;
-  }
-  .card-book {
-    width: 100%;
-  }
-  .reserve-bar {
-    flex: 1;
   }
   .exp-card {
     grid-template-columns: 96px 1fr auto;

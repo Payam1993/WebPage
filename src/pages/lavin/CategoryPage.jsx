@@ -59,21 +59,27 @@ const TreatmentCard = ({ service, language, copy }) => {
   const [count, setCount] = useState(1)
   const current = options[selected] || options[0]
   const total = current ? current.amount * count : 0
+  const totalMinutes = current?.minutes ? current.minutes * count : null
   const unit = service.perCouple ? copy.category.perCouple : copy.category.perPerson
-  const rate = current?.minutes
-    ? `${current.minutes} min${count > 1 ? ` × ${count}` : ''} – ${formatEuro(total)}`
-    : formatEuro(total)
-  const message = [service.name, rate].filter(Boolean).join(' · ')
+  const rate = totalMinutes != null ? `${totalMinutes} min – ${formatEuro(total)}` : formatEuro(total)
+  const message = [
+    service.name,
+    current?.minutes ? `${current.minutes} min` : null,
+    `× ${count}`,
+    total ? formatEuro(total) : null,
+  ].filter(Boolean).join(' · ')
 
   return (
     <article className="treatment">
-      <span className="treatment-photo">
-        <img src={service.image} alt="" width="1000" height="800" loading="lazy" />
-      </span>
-      <div className="treatment-copy">
-        <h3>{service.name}</h3>
-        <p className="treatment-sub">{pick(service.subtitle, language)}</p>
-        <p>{pick(service.description, language)}</p>
+      <div className="treatment-main">
+        <span className="treatment-photo">
+          <img src={service.image} alt="" width="1000" height="800" loading="lazy" />
+        </span>
+        <div className="treatment-heading">
+          <h3>{service.name}</h3>
+          <p className="treatment-sub">{pick(service.subtitle, language)}</p>
+        </div>
+        <p className="treatment-desc">{pick(service.description, language)}</p>
         <div className="duration-options">
           {options.map((entry, index) => (
             <button
@@ -95,21 +101,19 @@ const TreatmentCard = ({ service, language, copy }) => {
             <small>{copy.category.pack} — {current.pack.amount} €</small>
           )}
         </p>
-        <div className="card-book">
-          <div className="qty">
-            <button type="button" onClick={() => setCount((value) => Math.max(1, value - 1))} aria-label="−">−</button>
-            <span>{count}</span>
-            <button type="button" onClick={() => setCount((value) => value + 1)} aria-label="+">+</button>
-          </div>
-          <a
-            className="reserve-bar"
-            href={reserveWhatsapp(language, message)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.category.reserve}
-          </a>
+        <div className="qty">
+          <button type="button" onClick={() => setCount((value) => Math.max(1, value - 1))} aria-label="−">−</button>
+          <span>{count}</span>
+          <button type="button" onClick={() => setCount((value) => value + 1)} aria-label="+">+</button>
         </div>
+        <a
+          className="reserve-bar"
+          href={reserveWhatsapp(language, message)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.category.reserve}
+        </a>
       </div>
     </article>
   )
