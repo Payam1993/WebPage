@@ -54,74 +54,49 @@ const AromaMark = ({ id }) => {
 
 const TreatmentCard = ({ service, language, copy }) => {
   const options = service.prices.filter((entry) => entry.amount != null)
-  const [selected, setSelected] = useState(0)
+  const preferred = options.findIndex((entry) => entry.minutes === 60)
+  const [selected, setSelected] = useState(preferred >= 0 ? preferred : 0)
   const [count, setCount] = useState(1)
   const current = options[selected] || options[0]
   const total = current ? current.amount * count : 0
-  const minutes = current?.minutes ? current.minutes * count : null
   const unit = service.perCouple ? copy.category.perCouple : copy.category.perPerson
-  const message = [
-    service.name,
-    current?.minutes ? `${current.minutes} min` : null,
-    count > 1 ? `× ${count}` : null,
-    total ? formatEuro(total) : null,
-  ].filter(Boolean).join(' · ')
+  const rate = current?.minutes
+    ? `${current.minutes} min${count > 1 ? ` × ${count}` : ''} – ${formatEuro(total)}`
+    : formatEuro(total)
+  const message = [service.name, rate].filter(Boolean).join(' · ')
 
   return (
     <article className="treatment">
       <span className="treatment-photo">
-        <img src={service.image} alt="" width="1000" height="1000" loading="lazy" />
+        <img src={service.image} alt="" width="1000" height="800" loading="lazy" />
       </span>
-      <span className="treatment-copy">
+      <div className="treatment-copy">
         <h3>{service.name}</h3>
         <p className="treatment-sub">{pick(service.subtitle, language)}</p>
         <p>{pick(service.description, language)}</p>
-      </span>
-      <div className="duration-panel">
-        <p>{copy.category.chooseDuration}</p>
         <div className="duration-options">
-          {options.map((entry, index) => {
-            const extra = current && entry.amount > current.amount ? entry.amount - current.amount : 0
-            return (
-              <button
-                key={`${entry.minutes}-${entry.amount}`}
-                type="button"
-                className={index === selected ? 'is-on' : ''}
-                onClick={() => setSelected(index)}
-              >
-                <span>{entry.minutes == null ? formatEuro(entry.amount) : `${entry.minutes} min`}</span>
-                {extra > 0 && <small>+{extra} €</small>}
-              </button>
-            )
-          })}
+          {options.map((entry, index) => (
+            <button
+              key={`${entry.minutes}-${entry.amount}`}
+              type="button"
+              className={index === selected ? 'is-on' : ''}
+              onClick={() => setSelected(index)}
+            >
+              {entry.minutes == null ? formatEuro(entry.amount) : `${entry.minutes} min`}
+            </button>
+          ))}
         </div>
-        <div className="duration-summary">
-          <p>
-            {copy.category.totalDuration}
-            {minutes != null && (
-              <span className="duration-clock">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8" />
-                  <path d="M12 8v4l2.5 2" />
-                </svg>
-                {minutes} min
-              </span>
-            )}
-          </p>
-          <p className="duration-price">
-            <strong>{formatEuro(total)}</strong>
-            <small>{unit}</small>
-          </p>
-        </div>
-        {current?.pack && (
-          <p className="duration-pack">{copy.category.pack} — {current.pack.amount} €</p>
-        )}
-        <div className="duration-book">
+      </div>
+      <div className="treatment-foot">
+        <p className="treatment-rate">
+          <strong>{rate}</strong>
+          <small>{unit}</small>
+          {current?.pack && (
+            <small>{copy.category.pack} — {current.pack.amount} €</small>
+          )}
+        </p>
+        <div className="card-book">
           <div className="qty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <circle cx="12" cy="8" r="3" />
-              <path d="M6 19c1.2-3 3.2-4.5 6-4.5S16.8 16 18 19" />
-            </svg>
             <button type="button" onClick={() => setCount((value) => Math.max(1, value - 1))} aria-label="−">−</button>
             <span>{count}</span>
             <button type="button" onClick={() => setCount((value) => value + 1)} aria-label="+">+</button>
