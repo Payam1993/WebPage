@@ -2,11 +2,14 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { categories } from '../../lavin/catalog'
+import { readField } from '../../lavin/siteContent'
+import { useSiteContent } from '../../lavin/SiteContentContext'
 import { reserveWhatsapp } from '../../lavin/studio'
 
 const HomePage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
+  const content = useSiteContent()
   const preview = categories.slice(0, 3)
 
   return (
@@ -14,7 +17,7 @@ const HomePage = () => {
       <section className="home-hero">
         <img
           className="home-hero-photo"
-          src="/lavin/hero-home.webp"
+          src={content.home.hero}
           alt="Sala de tratamiento de Lavin con bañera, velas y luz cálida"
           width="1672"
           height="941"
@@ -22,51 +25,39 @@ const HomePage = () => {
         />
         <div className="home-hero-scrim" />
         <div className="home-hero-copy">
-          <p className="eyebrow">{copy.home.eyebrow}</p>
+          <p className="eyebrow">{readField(content.home.eyebrow, language)}</p>
           <h1>
-            <span>{copy.home.titleA}</span>
-            <span className="italic">{copy.home.titleB}</span>
+            <span>{readField(content.home.titleA, language)}</span>
+            <span className="italic">{readField(content.home.titleB, language)}</span>
           </h1>
-          <p className="hero-lead">{copy.home.lead}</p>
+          <p className="hero-lead">{readField(content.home.lead, language)}</p>
           <a className="gold-pill" href={reserveWhatsapp(language)} target="_blank" rel="noopener noreferrer">
-            {copy.home.cta}
+            {readField(content.home.cta, language)}
             <span aria-hidden="true">→</span>
           </a>
         </div>
 
         <div className="highlights">
-          <p className="highlights-label"><span>{copy.home.highlights}</span></p>
+          <p className="highlights-label"><span>{readField(content.offersLabel, language)}</span></p>
           <ul>
-            <li>
-              <Link to="/experiencias/rituales-combinados">
-                <img src="/lavin/cat-combinados.webp" alt="" width="900" height="900" />
-                <span>
-                  <strong>{copy.home.ritualTitle}</strong>
-                  <em>{copy.home.ritualMeta}</em>
-                </span>
-                <span className="go" aria-hidden="true">→</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/experiencias/rituales-combinados#para-dos">
-                <img src="/lavin/svc-couple-escape.webp" alt="" width="1000" height="1000" />
-                <span>
-                  <strong>{copy.home.coupleTitle}</strong>
-                  <em>{copy.home.coupleMeta}</em>
-                </span>
-                <span className="go" aria-hidden="true">→</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/tarjetas-de-regalo">
-                <span className="gift-mark" aria-hidden="true">L</span>
-                <span>
-                  <strong>{copy.home.giftTitle}</strong>
-                  <em>{copy.home.giftMeta}</em>
-                </span>
-                <span className="go" aria-hidden="true">→</span>
-              </Link>
-            </li>
+            {content.offers.map((offer) => (
+              <li key={offer.id}>
+                <Link to={offer.href}>
+                  <img src={offer.image} alt="" width="280" height="280" />
+                  <span className="offer-copy">
+                    <strong>{readField(offer.title, language)}</strong>
+                    <span className="offer-deal">
+                      <span className="offer-percent">
+                        {offer.discount}
+                        <small>{readField(content.discountWord, language)}</small>
+                      </span>
+                      <em className="offer-from">{readField(offer.from, language)}</em>
+                    </span>
+                  </span>
+                  <span className="go" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

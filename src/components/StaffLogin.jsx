@@ -13,6 +13,12 @@ import './StaffLogin.css'
  * Handles NEW_PASSWORD_REQUIRED challenge for first-time logins.
  * On success, redirects to /staff/reports (default admin page).
  */
+function staffDestination() {
+  const next = new URLSearchParams(window.location.search).get('next')
+  if (next && next.startsWith('/') && !next.startsWith('//')) return next
+  return '/staff/reports'
+}
+
 const StaffLogin = ({ setCursorVariant }) => {
   const { t, changeLanguage } = useLanguage()
   const navigate = useNavigate()
@@ -147,7 +153,7 @@ const StaffLogin = ({ setCursorVariant }) => {
 
       if (isSignedIn) {
         // Successfully signed in, redirect to staff reports (default page)
-        navigate('/staff/reports')
+        navigate(staffDestination())
       } else if (nextStep) {
         // Handle additional steps using the reusable function
         handleNextStep(nextStep)
@@ -189,7 +195,7 @@ const StaffLogin = ({ setCursorVariant }) => {
 
       if (isSignedIn) {
         // Successfully set new password and signed in
-        navigate('/staff/reports')
+        navigate(staffDestination())
       } else if (nextStep) {
         // Handle additional steps after password change (like MFA setup)
         setRequiresNewPassword(false)
@@ -258,7 +264,7 @@ const StaffLogin = ({ setCursorVariant }) => {
       })
 
       if (isSignedIn) {
-        navigate('/staff/reports')
+        navigate(staffDestination())
       } else if (nextStep) {
         setRequiresMfaSelection(false)
         handleNextStep(nextStep)
@@ -289,7 +295,7 @@ const StaffLogin = ({ setCursorVariant }) => {
       })
 
       if (isSignedIn) {
-        navigate('/staff/reports')
+        navigate(staffDestination())
       } else if (nextStep) {
         setRequiresMfa(false)
         setMfaCode('')
@@ -325,7 +331,7 @@ const StaffLogin = ({ setCursorVariant }) => {
       })
 
       if (isSignedIn) {
-        navigate('/staff/reports')
+        navigate(staffDestination())
       } else if (nextStep) {
         setRequiresTotpSetup(false)
         setMfaCode('')

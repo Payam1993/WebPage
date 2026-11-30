@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { categories, pick } from '../../lavin/catalog'
+import { readField } from '../../lavin/siteContent'
+import { useSiteContent } from '../../lavin/SiteContentContext'
 
 const ExperienciasPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
+  const content = useSiteContent()
 
   return (
     <>
@@ -30,14 +32,14 @@ const ExperienciasPage = () => {
 
       <section className="catalog-wrap" style={{ backgroundImage: 'url(/lavin/botanical.webp)' }}>
         <ul className="exp-grid">
-          {categories.map((category) => (
+          {content.groups.map((category) => (
             <li key={category.id}>
-              <Link to={`/experiencias/${category.id}`} className="exp-card">
+              <Link to={category.href} className="exp-card">
                 <img src={category.image} alt="" width="900" height="900" loading="lazy" />
                 <span className="exp-copy">
                   <small>{category.order}</small>
-                  <strong>{pick(category.title, language)}</strong>
-                  <em>{pick(category.card, language)}</em>
+                  <strong>{readField(category.title, language)}</strong>
+                  <em>{readField(category.card, language)}</em>
                 </span>
                 <span className="circle-arrow" aria-hidden="true">→</span>
               </Link>

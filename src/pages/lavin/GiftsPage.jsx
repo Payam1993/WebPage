@@ -2,12 +2,15 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
+import { readField } from '../../lavin/siteContent'
+import { useSiteContent } from '../../lavin/SiteContentContext'
 import { getService } from '../../lavin/catalog'
 import { studio, whatsappLink } from '../../lavin/studio'
 
 const GiftsPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
+  const page = useSiteContent().pages.gifts
   const [params] = useSearchParams()
   const service = getService(params.get('servicio'))
 
@@ -32,7 +35,7 @@ const GiftsPage = () => {
     <>
       <section className="page-hero">
         <img
-          src="/lavin/cat-grupo.webp"
+          src={page.image}
           alt="Copas y rosas en una mesa del estudio"
           width="900"
           height="900"
@@ -40,12 +43,12 @@ const GiftsPage = () => {
         />
         <div className="page-hero-scrim" />
         <div className="page-hero-copy">
-          <p className="eyebrow">{copy.gifts.eyebrow}</p>
+          <p className="eyebrow">{readField(page.eyebrow, language)}</p>
           <h1>
-            <span>{copy.gifts.titleA}</span>
-            <span className="italic">{copy.gifts.titleB}</span>
+            <span>{readField(page.titleA, language)}</span>
+            <span className="italic">{readField(page.titleB, language)}</span>
           </h1>
-          <p className="hero-lead">{copy.gifts.lead}</p>
+          <p className="hero-lead">{readField(page.lead, language)}</p>
         </div>
       </section>
       <section className="plain-page">

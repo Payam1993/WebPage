@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { aromas, getCategory, pick, priceLabel, servicesFor } from '../../lavin/catalog'
-import { whatsappLink } from '../../lavin/studio'
+import { aromas, formatEuro, getCategory, pick, servicesFor } from '../../lavin/catalog'
+import { reserveWhatsapp, whatsappLink } from '../../lavin/studio'
 
 const sectionOrder = {
   masajes: ['individual'],
@@ -49,6 +49,94 @@ const AromaMark = ({ id }) => {
       <circle cx="54" cy="50" r="2" />
       <path d="M54 44c2-6 6-8 10-8" />
     </svg>
+  )
+}
+
+const TreatmentCard = ({ service, language, copy }) => {
+  const options = service.prices.filter((entry) => entry.amount != null)
+  const [selected, setSelected] = useState(0)
+  const [count, setCount] = useState(1)
+  const current = options[selected] || options[0]
+  const total = current ? current.amount * count : 0
+  const minutes = current?.minutes ? current.minutes * count : null
+  const unit = service.perCouple ? copy.category.perCouple : copy.category.perPerson
+  const message = [
+    service.name,
+    current?.minutes ? `${current.minutes} min` : null,
+    count > 1 ? `× ${count}` : null,
+    total ? formatEuro(total) : null,
+  ].filter(Boolean).join(' · ')
+
+  return (
+    <article className="treatment">
+      <span className="treatment-photo">
+        <img src={service.image} alt="" width="1000" height="1000" loading="lazy" />
+      </span>
+      <span className="treatment-copy">
+        <h3>{service.name}</h3>
+        <p className="treatment-sub">{pick(service.subtitle, language)}</p>
+        <p>{pick(service.description, language)}</p>
+      </span>
+      <div className="duration-panel">
+        <p>{copy.category.chooseDuration}</p>
+        <div className="duration-options">
+          {options.map((entry, index) => {
+            const extra = current && entry.amount > current.amount ? entry.amount - current.amount : 0
+            return (
+              <button
+                key={`${entry.minutes}-${entry.amount}`}
+                type="button"
+                className={index === selected ? 'is-on' : ''}
+                onClick={() => setSelected(index)}
+              >
+                <span>{entry.minutes == null ? formatEuro(entry.amount) : `${entry.minutes} min`}</span>
+                {extra > 0 && <small>+{extra} €</small>}
+              </button>
+            )
+          })}
+        </div>
+        <div className="duration-summary">
+          <p>
+            {copy.category.totalDuration}
+            {minutes != null && (
+              <span className="duration-clock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 8v4l2.5 2" />
+                </svg>
+                {minutes} min
+              </span>
+            )}
+          </p>
+          <p className="duration-price">
+            <strong>{formatEuro(total)}</strong>
+            <small>{unit}</small>
+          </p>
+        </div>
+        {current?.pack && (
+          <p className="duration-pack">{copy.category.pack} — {current.pack.amount} €</p>
+        )}
+        <div className="duration-book">
+          <div className="qty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <circle cx="12" cy="8" r="3" />
+              <path d="M6 19c1.2-3 3.2-4.5 6-4.5S16.8 16 18 19" />
+            </svg>
+            <button type="button" onClick={() => setCount((value) => Math.max(1, value - 1))} aria-label="−">−</button>
+            <span>{count}</span>
+            <button type="button" onClick={() => setCount((value) => value + 1)} aria-label="+">+</button>
+          </div>
+          <a
+            className="reserve-bar"
+            href={reserveWhatsapp(language, message)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.category.reserve}
+          </a>
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -141,33 +229,7 @@ const CategoryPage = () => {
             <ul>
               {group.items.map((service) => (
                 <li key={service.id} id={service.id}>
-                  <Link to={`/service/${service.id}`} className="treatment">
-                    <span className="treatment-photo">
-                      <img src={service.image} alt="" width="1000" height="1000" loading="lazy" />
-                    </span>
-                    <span className="treatment-copy">
-                      <h3>{service.name}</h3>
-                      <p className="treatment-sub">{pick(service.subtitle, language)}</p>
-                      <p>{pick(service.description, language)}</p>
-                      <ul className="price-list">
-                        {service.prices.map((entry) => (
-                          <li key={`${entry.minutes}-${entry.amount}`}>
-                            {priceLabel(entry, service, language)}
-                            {entry.pack && (
-                              <span>
-                                {' '}· {copy.category.pack} — {entry.pack.amount} €
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </span>
-                    <span className="card-arrow" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                        <path d="M7 17L17 7M9 7h8v8" />
-                      </svg>
-                    </span>
-                  </Link>
+                  <TreatmentCard service={service} language={language} copy={copy} />
                 </li>
               ))}
             </ul>

@@ -27,6 +27,7 @@ const Navbar = () => {
     { to: '/sobre-nosotros', label: copy.nav.about },
     { to: '/tarjetas-de-regalo', label: copy.nav.gifts },
     { to: '/club-lavin', label: copy.nav.club },
+    { to: '/area-personal', label: copy.nav.staff },
   ]
 
   useEffect(() => {

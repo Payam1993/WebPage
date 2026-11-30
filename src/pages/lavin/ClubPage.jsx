@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
+import { readField } from '../../lavin/siteContent'
+import { useSiteContent } from '../../lavin/SiteContentContext'
 import { studio, whatsappLink } from '../../lavin/studio'
 
 const ClubPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
+  const page = useSiteContent().pages.club
   const message = language === 'en'
     ? 'Hello, I would like to ask about Club Lavin.'
     : language === 'ca'
@@ -16,7 +19,7 @@ const ClubPage = () => {
     <>
       <section className="page-hero">
         <img
-          src="/lavin/room-lounge.webp"
+          src={page.image}
           alt="Lounge de Lavin"
           width="1200"
           height="1200"
@@ -24,12 +27,12 @@ const ClubPage = () => {
         />
         <div className="page-hero-scrim" />
         <div className="page-hero-copy">
-          <p className="eyebrow">{copy.club.eyebrow}</p>
+          <p className="eyebrow">{readField(page.eyebrow, language)}</p>
           <h1>
-            <span>{copy.club.titleA}</span>
-            <span className="italic">{copy.club.titleB}</span>
+            <span>{readField(page.titleA, language)}</span>
+            <span className="italic">{readField(page.titleB, language)}</span>
           </h1>
-          <p className="hero-lead">{copy.club.lead}</p>
+          <p className="hero-lead">{readField(page.lead, language)}</p>
           <a className="gold-pill" href={whatsappLink(message)}>{copy.club.cta}</a>
         </div>
       </section>

@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
+import { readField } from '../../lavin/siteContent'
+import { useSiteContent } from '../../lavin/SiteContentContext'
 
 const AboutPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
+  const page = useSiteContent().pages.about
 
   return (
     <>
       <section className="page-hero">
         <img
-          src="/lavin/room-burgundy.webp"
+          src={page.image}
           alt="Sala de tratamiento de Lavin"
           width="1600"
           height="900"
@@ -18,17 +21,17 @@ const AboutPage = () => {
         />
         <div className="page-hero-scrim" />
         <div className="page-hero-copy">
-          <p className="eyebrow">{copy.about.eyebrow}</p>
+          <p className="eyebrow">{readField(page.eyebrow, language)}</p>
           <h1>
-            <span>{copy.about.titleA}</span>
-            <span className="italic">{copy.about.titleB}</span>
+            <span>{readField(page.titleA, language)}</span>
+            <span className="italic">{readField(page.titleB, language)}</span>
           </h1>
         </div>
       </section>
 
       <section className="about-layout">
         <div>
-          <p>{copy.about.p1}</p>
+          <p>{readField(page.lead, language)}</p>
           <h2>{copy.about.approach}</h2>
           <p className="approach-title">{copy.about.approachTitle}</p>
           <p>{copy.about.p2}</p>

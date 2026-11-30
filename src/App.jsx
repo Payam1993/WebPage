@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { LanguageProvider } from './context/LanguageContext'
 import { AuthProvider } from './context/AuthContext'
 import { BookingProvider } from './context/BookingContext'
+import { SiteContentProvider } from './lavin/SiteContentContext'
+import StaffAreaPage from './pages/lavin/StaffAreaPage'
 import { getBrand } from './core/brand'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -199,6 +201,7 @@ function NormalAppContent({ loading, cursorVariant, setCursorVariant }) {
                       <Route path="/tarjetas-de-regalo" element={<GiftsPage />} />
                       <Route path="/club-lavin" element={<ClubPage />} />
                       <Route path="/contacto" element={<ContactPage />} />
+                      <Route path="/area-personal" element={<StaffAreaPage />} />
                       <Route path="/service/:serviceId" element={<ServicePage setCursorVariant={setCursorVariant} />} />
                       <Route path="/work-with-us" element={<WorkWithUs setCursorVariant={setCursorVariant} />} />
                       <Route path="/book-link/:token" element={<StaffLinkBooking />} />
@@ -382,9 +385,11 @@ function App() {
     <AuthProvider>
       <LanguageProvider>
         <BookingProvider>
-          <Router>
-            <AppContent />
-          </Router>
+          <SiteContentProvider>
+            <Router>
+              <AppContent />
+            </Router>
+          </SiteContentProvider>
         </BookingProvider>
       </LanguageProvider>
     </AuthProvider>
