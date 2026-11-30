@@ -23,7 +23,14 @@ const Navbar = () => {
   const links = [
     { to: '/', label: copy.nav.home, end: true },
     { to: '/experiencias', label: copy.nav.experiencias },
-    { to: '/el-estudio', label: copy.nav.estudio },
+    {
+      to: '/el-estudio',
+      label: copy.nav.estudio,
+      children: [
+        { to: '/el-estudio#filosofia', label: copy.nav.philosophy },
+        { to: '/el-estudio#espacio', label: copy.nav.space },
+      ],
+    },
     { to: '/sobre-nosotros', label: copy.nav.about },
     { to: '/tarjetas-de-regalo', label: copy.nav.gifts },
     { to: '/club-lavin', label: copy.nav.club },
@@ -40,7 +47,7 @@ const Navbar = () => {
   useEffect(() => {
     setOpen(false)
     setLangOpen(false)
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     if (!open) return undefined
@@ -83,14 +90,31 @@ const Navbar = () => {
 
         <nav className="site-nav" aria-label="Principal">
           {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
-            >
-              {link.label}
-            </NavLink>
+            link.children ? (
+              <div key={link.to} className="nav-drop">
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
+                  aria-haspopup="true"
+                >
+                  {link.label}
+                </NavLink>
+                <div className="nav-drop-menu">
+                  {link.children.map((child) => (
+                    <Link key={child.to} to={child.to}>{child.label}</Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.end}
+                className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
+              >
+                {link.label}
+              </NavLink>
+            )
           ))}
         </nav>
 
@@ -153,9 +177,16 @@ const Navbar = () => {
         <div className="mobile-panel" id={menuId} ref={menuRef} role="dialog" aria-modal="true" aria-label={copy.nav.menu}>
           <nav>
             {links.map((link) => (
-              <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)}>
-                {link.label}
-              </NavLink>
+              <span key={link.to} className="mobile-link">
+                <NavLink to={link.to} onClick={() => setOpen(false)}>
+                  {link.label}
+                </NavLink>
+                {link.children?.map((child) => (
+                  <Link key={child.to} className="nav-sub" to={child.to} onClick={() => setOpen(false)}>
+                    {child.label}
+                  </Link>
+                ))}
+              </span>
             ))}
           </nav>
           <div className="mobile-langs">
@@ -170,7 +201,7 @@ const Navbar = () => {
               </button>
             ))}
           </div>
-          <Link to="/contacto" className="mobile-book" onClick={() => setOpen(false)}>
+          <Link to="/experiencias" className="mobile-book" onClick={() => setOpen(false)}>
             {copy.home.cta}
           </Link>
         </div>

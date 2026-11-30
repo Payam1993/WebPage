@@ -1,16 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { categories } from '../../lavin/catalog'
 import { readField } from '../../lavin/siteContent'
 import { useSiteContent } from '../../lavin/SiteContentContext'
-import { reserveWhatsapp } from '../../lavin/studio'
 
 const HomePage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
   const content = useSiteContent()
-  const preview = categories.slice(0, 3)
 
   return (
     <>
@@ -31,10 +28,10 @@ const HomePage = () => {
             <span className="italic">{readField(content.home.titleB, language)}</span>
           </h1>
           <p className="hero-lead">{readField(content.home.lead, language)}</p>
-          <a className="gold-pill" href={reserveWhatsapp(language)} target="_blank" rel="noopener noreferrer">
+          <Link className="gold-pill" to="/experiencias">
             {readField(content.home.cta, language)}
             <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
 
         <div className="highlights">
@@ -59,42 +56,6 @@ const HomePage = () => {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="band cream">
-        <div className="band-head">
-          <p className="eyebrow dark">{copy.home.expEyebrow}</p>
-          <h2>{copy.home.expTitle}</h2>
-          <p>{copy.home.expLead}</p>
-        </div>
-        <div className="preview-grid">
-          {preview.map((category) => (
-            <Link key={category.id} to={`/experiencias/${category.id}`} className="preview-card">
-              <img src={category.image} alt="" width="900" height="900" loading="lazy" />
-              <span>
-                <small>{category.order}</small>
-                {category.title[language] || category.title.es}
-              </span>
-            </Link>
-          ))}
-        </div>
-        <Link to="/experiencias" className="text-link">{copy.home.expCta}</Link>
-      </section>
-
-      <section className="studio-split">
-        <img
-          src="/lavin/reception.webp"
-          alt="Recepción de Lavin con luz cálida"
-          width="1600"
-          height="901"
-          loading="lazy"
-        />
-        <div>
-          <p className="eyebrow">{copy.home.studioEyebrow}</p>
-          <h2>{copy.home.studioTitle}</h2>
-          <p>{copy.home.studioLead}</p>
-          <Link to="/el-estudio" className="gold-pill">{copy.home.studioCta}</Link>
         </div>
       </section>
 

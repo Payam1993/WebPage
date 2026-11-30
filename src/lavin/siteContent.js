@@ -53,7 +53,7 @@ export function defaultSiteContent() {
     })),
     pages: {
       estudio: {
-        image: '/lavin/reception.webp',
+        image: '/lavin/hero-estudio.webp',
         eyebrow: text(lavinCopy.es.estudio.eyebrow, lavinCopy.en.estudio.eyebrow, lavinCopy.ca.estudio.eyebrow),
         titleA: text(lavinCopy.es.estudio.titleA, lavinCopy.en.estudio.titleA, lavinCopy.ca.estudio.titleA),
         titleB: text(lavinCopy.es.estudio.titleB, lavinCopy.en.estudio.titleB, lavinCopy.ca.estudio.titleB),
