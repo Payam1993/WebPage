@@ -52,7 +52,6 @@ const Footer = () => {
           <ul>
             <li><Link to="/contacto">{copy.footer.contact}</Link></li>
             <li><Link to="/work-with-us">{copy.footer.work}</Link></li>
-            <li><Link to="/staff">{copy.footer.staff}</Link></li>
           </ul>
         </div>
       </div>

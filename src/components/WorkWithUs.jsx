@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { publicAPI } from '../services/dataService'
+import { whatsappLink } from '../lavin/studio'
 import './WorkWithUs.css'
 
 const WorkWithUs = ({ setCursorVariant }) => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const point = (variant) => setCursorVariant?.(variant)
   const [formData, setFormData] = useState({
     name: '',
     surname: '',
@@ -31,15 +32,21 @@ const WorkWithUs = ({ setCursorVariant }) => {
     setError(null)
 
     try {
-      await publicAPI.createStaffApplication({
-        firstName: formData.name.trim(),
-        lastName: formData.surname.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        gender: formData.gender,
-        yearsOfExperience: formData.yearsOfExperience,
-        explanation: formData.explanation.trim() || null,
-      })
+      const intro = {
+        es: 'Hola, me gustaría trabajar en Lavin.',
+        en: 'Hello, I would like to work at Lavin.',
+        ca: "Hola, m'agradaria treballar a Lavin.",
+      }
+      const message = [
+        intro[language] || intro.es,
+        `${formData.name.trim()} ${formData.surname.trim()}`,
+        formData.email.trim(),
+        formData.phone.trim(),
+        formData.gender,
+        formData.yearsOfExperience,
+        formData.explanation.trim(),
+      ].filter(Boolean).join('\n')
+      window.open(whatsappLink(message), '_blank', 'noopener,noreferrer')
       setIsSubmitted(true)
     } catch (err) {
       console.error('Error submitting application:', err)
@@ -79,8 +86,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
           <Link
             to="/"
             className="btn btn-primary"
-            onMouseEnter={() => setCursorVariant('hover')}
-            onMouseLeave={() => setCursorVariant('default')}
+            onMouseEnter={() => point('hover')}
+            onMouseLeave={() => point('default')}
           >
             {t.workWithUs?.backToHome || 'Back to Home'}
           </Link>
@@ -100,8 +107,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
         <Link
           to="/"
           className="back-link"
-          onMouseEnter={() => setCursorVariant('hover')}
-          onMouseLeave={() => setCursorVariant('default')}
+          onMouseEnter={() => point('hover')}
+          onMouseLeave={() => point('default')}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -140,8 +147,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                       onChange={handleChange}
                       placeholder={t.workWithUs?.form?.namePlaceholder || 'Your first name'}
                       required
-                      onFocus={() => setCursorVariant('text')}
-                      onBlur={() => setCursorVariant('default')}
+                      onFocus={() => point('text')}
+                      onBlur={() => point('default')}
                     />
                   </div>
                   <div className="form-group">
@@ -154,8 +161,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                       onChange={handleChange}
                       placeholder={t.workWithUs?.form?.surnamePlaceholder || 'Your last name'}
                       required
-                      onFocus={() => setCursorVariant('text')}
-                      onBlur={() => setCursorVariant('default')}
+                      onFocus={() => point('text')}
+                      onBlur={() => point('default')}
                     />
                   </div>
                 </div>
@@ -170,8 +177,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                     onChange={handleChange}
                     placeholder={t.workWithUs?.form?.emailPlaceholder || 'your@email.com'}
                     required
-                    onFocus={() => setCursorVariant('text')}
-                    onBlur={() => setCursorVariant('default')}
+                    onFocus={() => point('text')}
+                    onBlur={() => point('default')}
                   />
                 </div>
 
@@ -185,8 +192,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                     onChange={handleChange}
                     placeholder={t.workWithUs?.form?.phonePlaceholder || '+34 XXX XXX XXX'}
                     required
-                    onFocus={() => setCursorVariant('text')}
-                    onBlur={() => setCursorVariant('default')}
+                    onFocus={() => point('text')}
+                    onBlur={() => point('default')}
                   />
                 </div>
 
@@ -199,8 +206,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                       value={formData.gender}
                       onChange={handleChange}
                       required
-                      onFocus={() => setCursorVariant('text')}
-                      onBlur={() => setCursorVariant('default')}
+                      onFocus={() => point('text')}
+                      onBlur={() => point('default')}
                     >
                       <option value="">
                         {t.workWithUs?.form?.genderPlaceholder || 'Select gender'}
@@ -220,8 +227,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                       value={formData.yearsOfExperience}
                       onChange={handleChange}
                       required
-                      onFocus={() => setCursorVariant('text')}
-                      onBlur={() => setCursorVariant('default')}
+                      onFocus={() => point('text')}
+                      onBlur={() => point('default')}
                     >
                       <option value="">
                         {t.workWithUs?.form?.experiencePlaceholder || 'Select experience'}
@@ -255,8 +262,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                       'Tell us a bit about yourself...'
                     }
                     rows={4}
-                    onFocus={() => setCursorVariant('text')}
-                    onBlur={() => setCursorVariant('default')}
+                    onFocus={() => point('text')}
+                    onBlur={() => point('default')}
                   />
                 </div>
 
@@ -264,8 +271,8 @@ const WorkWithUs = ({ setCursorVariant }) => {
                   type="submit"
                   className={`submit-btn ${isLoading ? 'loading' : ''}`}
                   disabled={isLoading}
-                  onMouseEnter={() => setCursorVariant('hover')}
-                  onMouseLeave={() => setCursorVariant('default')}
+                  onMouseEnter={() => point('hover')}
+                  onMouseLeave={() => point('default')}
                 >
                   {isLoading ? (
                     <span className="loader-spinner" />

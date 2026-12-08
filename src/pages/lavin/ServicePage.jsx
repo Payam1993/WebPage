@@ -3,16 +3,26 @@ import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { getCategory, getService, pick, priceLabel } from '../../lavin/catalog'
 import { reserveWhatsapp } from '../../lavin/studio'
-import ServiceDetail from '../../components/ServiceDetail'
 
-const ServicePage = ({ setCursorVariant }) => {
+const ServicePage = () => {
   const { serviceId } = useParams()
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
   const service = getService(serviceId)
 
   if (!service) {
-    return <ServiceDetail setCursorVariant={setCursorVariant} />
+    return (
+      <article className="service-page">
+        <section className="page-hero short">
+          <div className="page-hero-copy">
+            <h1>{copy.service.missing}</h1>
+            <p className="back-row">
+              <Link to="/experiencias">{copy.nav.experiencias}</Link>
+            </p>
+          </div>
+        </section>
+      </article>
+    )
   }
 
   const category = getCategory(service.category)
