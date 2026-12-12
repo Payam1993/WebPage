@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { aromas, formatEuro, getCategory, legacyCategories, pick, servicesFor } from '../../lavin/catalog'
-import { reserveWhatsapp, whatsappLink } from '../../lavin/studio'
+import { giftWhatsapp, reserveWhatsapp, whatsappLink } from '../../lavin/studio'
 
 const sectionOrder = {
   'faciales-corporales': ['facial', 'body'],
@@ -103,14 +103,24 @@ const TreatmentCard = ({ service, language, copy }) => {
           <span>{count}</span>
           <button type="button" onClick={() => setCount((value) => value + 1)} aria-label="+">+</button>
         </div>
-        <a
-          className="reserve-bar"
-          href={reserveWhatsapp(language, message)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {copy.category.reserve}
-        </a>
+        <div className="treatment-actions">
+          <a
+            className="reserve-bar"
+            href={reserveWhatsapp(language, message)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.category.reserve}
+          </a>
+          <a
+            className="reserve-bar gift"
+            href={giftWhatsapp(language, message)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.category.gift}
+          </a>
+        </div>
       </div>
     </article>
   )

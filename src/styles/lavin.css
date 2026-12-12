@@ -1078,12 +1078,31 @@ body.lavin-menu-open {
   padding-top: 0.7rem;
 }
 
+.treatment-foot .treatment-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
 .treatment-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   margin-top: 1rem;
+}
+
+.reserve-bar.gift {
+  background: transparent;
+  color: #9c7844;
+  border: 1px solid #9c7844;
+}
+
+.reserve-bar.gift:hover {
+  background: #9c7844;
+  color: #fffaf2;
 }
 
 .disclaimer {
@@ -1364,6 +1383,16 @@ body.lavin-menu-open {
     min-height: 44px;
   }
 
+  .treatment-foot .treatment-actions {
+    grid-area: reserve;
+    width: 100%;
+  }
+
+  .treatment-foot .treatment-actions .reserve-bar {
+    flex: 1;
+    width: auto;
+  }
+
   .qty button {
     width: 44px;
     height: 44px;
@@ -1383,11 +1412,6 @@ body.lavin-menu-open {
   .qty {
     grid-area: qty;
     justify-self: end;
-  }
-
-  .reserve-bar {
-    grid-area: reserve;
-    width: 100%;
   }
 }
 

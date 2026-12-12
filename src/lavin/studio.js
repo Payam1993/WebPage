@@ -33,3 +33,19 @@ export function reserveWhatsapp(language, serviceName) {
   }
   return whatsappLink(messages[language] || messages.es)
 }
+
+export function giftWhatsapp(language, serviceName) {
+  const name = serviceName ? String(serviceName).trim() : ''
+  const messages = {
+    es: name
+      ? `Hola, me gustaría regalar ${name} en Lavin.`
+      : 'Hola, me gustaría regalar una experiencia en Lavin.',
+    en: name
+      ? `Hello, I would like to give ${name} as a gift at Lavin.`
+      : 'Hello, I would like to give a Lavin experience as a gift.',
+    ca: name
+      ? `Hola, m'agradaria regalar ${name} a Lavin.`
+      : "Hola, m'agradaria regalar una experiència a Lavin.",
+  }
+  return whatsappLink(messages[language] || messages.es)
+}

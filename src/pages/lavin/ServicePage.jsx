@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { getCategory, getService, pick, priceLabel } from '../../lavin/catalog'
-import { reserveWhatsapp } from '../../lavin/studio'
+import { giftWhatsapp, reserveWhatsapp } from '../../lavin/studio'
 
 const ServicePage = () => {
   const { serviceId } = useParams()
@@ -66,9 +66,14 @@ const ServicePage = () => {
           >
             {copy.service.reserve}
           </a>
-          <Link className="text-link" to={`/tarjetas-de-regalo?servicio=${service.id}`}>
+          <a
+            className="gold-pill"
+            href={giftWhatsapp(language, service.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {copy.service.gift}
-          </Link>
+          </a>
         </div>
       </section>
     </article>
