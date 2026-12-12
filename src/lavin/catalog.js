@@ -2,136 +2,153 @@ const text = (es, en, ca) => ({ es, en, ca })
 
 export const categories = [
   {
-    id: 'masajes',
+    id: 'masajes-individuales',
     order: '01',
     image: '/lavin/cat-masajes.webp',
     hero: '/lavin/hero-masajes.webp',
     heroWidth: 993,
     heroHeight: 309,
-    title: text('Masajes', 'Massages', 'Massatges'),
-    card: text('Individuales y parejas.', 'Individual and couples.', 'Individuals i en parella.'),
-    eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
-    intro: text(
-      'Rituales de bienestar diseñados para relajar el cuerpo, equilibrar la mente y reconectar contigo.',
-      'Wellness rituals designed to relax the body, settle the mind and reconnect with yourself.',
-      'Rituals de benestar pensats per relaxar el cos, equilibrar la ment i reconnectar amb tu.'
-    ),
-  },
-  {
-    id: 'rituales-faciales',
-    order: '02',
-    image: '/lavin/cat-faciales.webp',
-    hero: '/lavin/hero-faciales.webp',
-    heroWidth: 1669,
-    heroHeight: 585,
-    title: text('Rituales faciales y corporales', 'Facial and body rituals', 'Rituals facials i corporals'),
+    title: text('Masajes individuales', 'Individual massages', 'Massatges individuals'),
     card: text(
-      'Cuidado facial, exfoliación y baños aromáticos.',
-      'Facial care, exfoliation and aromatic baths.',
-      'Cura facial, exfoliació i banys aromàtics.'
+      'Para liberar tensiones, descansar y recuperar el equilibrio.',
+      'To release tension, rest and restore balance.',
+      'Per alliberar tensions, descansar i recuperar l’equilibri.'
     ),
     eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
     intro: text(
-      'Cuidado facial, renovación de la piel y baños aromáticos diseñados para reconectar cuerpo y mente.',
-      'Facial care, skin renewal and aromatic baths designed to reconnect body and mind.',
-      'Cura facial, renovació de la pell i banys aromàtics pensats per reconnectar cos i ment.'
+      'Masajes personalizados para liberar tensiones, descansar y recuperar el equilibrio.',
+      'Personal massages to release tension, rest and restore balance.',
+      'Massatges personalitzats per alliberar tensions, descansar i recuperar l’equilibri.'
     ),
   },
   {
-    id: 'rituales-combinados',
+    id: 'masajes-pareja',
+    order: '02',
+    image: '/lavin/svc-couple-escape.webp',
+    hero: '/lavin/room-rozhin.webp',
+    heroWidth: 1200,
+    heroHeight: 1200,
+    title: text('Masajes en pareja', 'Couples massages', 'Massatges en parella'),
+    card: text(
+      'Dos masajes simultáneos y un momento compartido.',
+      'Two massages at the same time, shared in one room.',
+      'Dos massatges simultanis i un moment compartit.'
+    ),
+    eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
+    intro: text(
+      'Dos personas, dos masajes simultáneos y un momento de bienestar compartido. El precio es por pareja.',
+      'Two people, two massages at the same time, and a shared pause. The price is per couple.',
+      'Dues persones, dos massatges simultanis i un moment de benestar compartit. El preu és per parella.'
+    ),
+  },
+  {
+    id: 'rituales-individuales',
     order: '03',
     image: '/lavin/cat-combinados.webp',
     hero: '/lavin/exp-banner.webp',
     heroWidth: 1800,
     heroHeight: 640,
-    title: text('Rituales combinados', 'Combined rituals', 'Rituals combinats'),
+    title: text('Rituales y experiencias individuales', 'Individual rituals and experiences', 'Rituals i experiències individuals'),
     card: text(
-      'Experiencias que combinan masaje, facial y baño.',
-      'Experiences that combine massage, facial care and a bath.',
-      'Experiències que combinen massatge, facial i bany.'
+      'Masaje, baño aromático y cuidado facial.',
+      'Massage, an aromatic bath and facial care.',
+      'Massatge, bany aromàtic i cura facial.'
     ),
     eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
     intro: text(
-      'Masaje, cuidado facial y baño aromático reunidos en una sola visita.',
-      'Massage, facial care and an aromatic bath gathered into a single visit.',
-      'Massatge, cura facial i bany aromàtic reunits en una sola visita.'
+      'Combinaciones de masaje, baño aromático y cuidado facial.',
+      'Combinations of massage, an aromatic bath and facial care.',
+      'Combinacions de massatge, bany aromàtic i cura facial.'
     ),
+    aromas: true,
   },
   {
-    id: 'tratamientos-corporales',
+    id: 'rituales-pareja',
     order: '04',
-    image: '/lavin/cat-corporales.webp',
-    hero: '/lavin/hero-corporales.webp',
-    heroWidth: 1800,
-    heroHeight: 600,
-    title: text('Tratamientos corporales', 'Body treatments', 'Tractaments corporals'),
+    image: '/lavin/svc-romantic.webp',
+    hero: '/lavin/svc-romantic.webp',
+    heroWidth: 1000,
+    heroHeight: 1000,
+    title: text('Rituales y experiencias en pareja', 'Couples rituals and experiences', 'Rituals i experiències en parella'),
     card: text(
-      'Modeladores, reductores y anticelulíticos.',
-      'Contour, reducing and anti-cellulite treatments.',
-      'Modeladors, reductors i anticel·lulítics.'
+      'Experiencias privadas para compartir.',
+      'Private experiences to share.',
+      'Experiències privades per compartir.'
     ),
     eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
     intro: text(
-      'Tratamientos corporales especializados, con duración, precio y bono publicados por el estudio.',
-      'Specialized body treatments, with duration, price and session packs published by the studio.',
-      'Tractaments corporals especialitzats, amb durada, preu i bonus publicats per l’estudi.'
+      'Experiencias privadas para compartir y celebrar la conexión. El precio es por pareja.',
+      'Private experiences to share and mark time together. The price is per couple.',
+      'Experiències privades per compartir i celebrar la connexió. El preu és per parella.'
+    ),
+    aromas: true,
+  },
+  {
+    id: 'faciales-corporales',
+    order: '05',
+    image: '/lavin/cat-faciales.webp',
+    hero: '/lavin/hero-faciales.webp',
+    heroWidth: 1669,
+    heroHeight: 585,
+    title: text('Tratamientos faciales y corporales', 'Facial and body treatments', 'Tractaments facials i corporals'),
+    card: text(
+      'Cuidado de la piel y tratamientos manuales.',
+      'Skin care and specialized manual treatments.',
+      'Cura de la pell i tractaments manuals.'
+    ),
+    eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
+    intro: text(
+      'Cuidado de la piel, renovación corporal y tratamientos manuales especializados.',
+      'Skin care, body renewal and specialized manual treatments.',
+      'Cura de la pell, renovació corporal i tractaments manuals especialitzats.'
     ),
     disclaimer: text(
-      'Los resultados varían según cada persona. Estos tratamientos no garantizan la pérdida de grasa, la reducción permanente de medidas ni la eliminación de la celulitis.',
-      'Results vary from person to person. These treatments do not guarantee fat loss, a permanent change in measurements, or the removal of cellulite.',
-      'Els resultats varien segons cada persona. Aquests tractaments no garanteixen la pèrdua de greix, la reducció permanent de mesures ni l’eliminació de la cel·lulitis.'
+      'Los resultados de los tratamientos corporales especializados varían según la persona. No se garantiza pérdida de grasa, reducción permanente de medidas ni eliminación de la celulitis.',
+      'Results of the specialized body treatments vary from person to person. Fat loss, a permanent change in measurements, and the removal of cellulite are not guaranteed.',
+      'Els resultats dels tractaments corporals especialitzats varien segons la persona. No es garanteix pèrdua de greix, reducció permanent de mesures ni eliminació de la cel·lulitis.'
     ),
   },
   {
     id: 'celebraciones',
-    order: '05',
+    order: '06',
     image: '/lavin/cat-grupo.webp',
     hero: '/lavin/cat-grupo.webp',
     heroWidth: 900,
     heroHeight: 900,
-    title: text('Celebraciones en grupo', 'Group celebrations', 'Celebracions en grup'),
+    title: text('Celebraciones y experiencias en grupo', 'Celebrations and group experiences', 'Celebracions i experiències en grup'),
     card: text(
-      'Rituales para compartir y crear recuerdos únicos.',
-      'Rituals to share and create a singular memory.',
-      'Rituals per compartir i crear records únics.'
+      'Momentos especiales para compartir.',
+      'Special moments to share.',
+      'Moments especials per compartir.'
     ),
     eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
     intro: text(
-      'Rituales para compartir en el lounge y en las cabinas. El formato, el número de personas y el precio se confirman con el estudio.',
-      'Rituals to share in the lounge and treatment rooms. Format, group size and price are confirmed with the studio.',
-      'Rituals per compartir al lounge i a les cabines. El format, el nombre de persones i el preu es confirmen amb l’estudi.'
+      'Momentos especiales, detalles personalizados y experiencias para compartir. El precio de pareja es por pareja; el de grupo, por persona.',
+      'Special moments, personal details and experiences to share. A couple price is per couple; a group price is per person.',
+      'Moments especials, detalls personalitzats i experiències per compartir. El preu de parella és per parella; el de grup, per persona.'
     ),
-    inquiry: true,
-  },
-  {
-    id: 'complementos',
-    order: '06',
-    image: '/lavin/cat-complementos.webp',
-    hero: '/lavin/cat-complementos.webp',
-    heroWidth: 900,
-    heroHeight: 900,
-    title: text('Complementos', 'Complements', 'Complements'),
-    card: text(
-      'Cuidados y extras que potencian tu experiencia de bienestar.',
-      'Care and extras that extend your wellness visit.',
-      'Cures i extres que potencien la teva experiència de benestar.'
+    note: text(
+      'Las celebraciones pueden personalizarse con flores, tarjetas, decoración especial y otros detalles, sujetos a suplemento.',
+      'Celebrations can be personalized with flowers, cards, special decoration and other details, subject to a supplement.',
+      'Les celebracions es poden personalitzar amb flors, targetes, decoració especial i altres detalls, subjectes a suplement.'
     ),
-    eyebrow: text('Nuestras experiencias', 'Our experiences', 'Les nostres experiències'),
-    intro: text(
-      'Aceites, sales y detalles que acompañan la visita. Los complementos disponibles se confirman al reservar.',
-      'Oils, salts and details that accompany the visit. Available complements are confirmed when you book.',
-      'Olis, sals i detalls que acompanyen la visita. Els complements disponibles es confirmen en reservar.'
-    ),
-    inquiry: true,
   },
 ]
+
+export const legacyCategories = {
+  masajes: '/experiencias/masajes-individuales',
+  'rituales-faciales': '/experiencias/faciales-corporales',
+  'rituales-combinados': '/experiencias/rituales-individuales',
+  'tratamientos-corporales': '/experiencias/faciales-corporales',
+  complementos: '/experiencias',
+}
 
 const price = (minutes, amount, pack) => ({ minutes, amount, pack: pack || null })
 
 export const services = [
   {
     id: 'lavin-relax',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-relax.webp',
     name: 'LAVIN Relax',
@@ -141,11 +158,11 @@ export const services = [
       'A soft, enveloping massage of fluid movements and oils, for ease, calm and a quiet pause.',
       'Un massatge suau i envolvent que combina moviments fluids i olis per alliberar tensions i gaudir d’una sensació de calma.'
     ),
-    prices: [price(30, 42), price(60, 60), price(90, 80)],
+    prices: [price(30, 42), price(60, 75), price(90, 90)],
   },
   {
     id: 'lavin-release',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-release.webp',
     name: 'LAVIN Release',
@@ -155,11 +172,11 @@ export const services = [
       'A focused massage with pressure adapted to areas of muscle tension, especially the back, neck and shoulders.',
       'Un massatge específic amb pressió adaptada per treballar les zones de tensió muscular, especialment esquena, coll i espatlles.'
     ),
-    prices: [price(30, 45), price(60, 70), price(90, 100)],
+    prices: [price(30, 45), price(60, 80), price(90, 95)],
   },
   {
     id: 'deep-tissue-intense',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-deep.webp',
     name: 'Deep Tissue Intense',
@@ -169,11 +186,11 @@ export const services = [
       'Manual techniques and firm pressure adapted to each person, for muscle tension and a freer feeling of movement.',
       'Tècniques manuals i pressions intenses adaptades a cada persona per treballar la tensió muscular i afavorir una major sensació de mobilitat.'
     ),
-    prices: [price(30, 45), price(60, 70), price(90, 105)],
+    prices: [price(30, 45), price(60, 80), price(90, 95)],
   },
   {
     id: 'aroma-serenity',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-aroma.webp',
     name: 'Aroma Serenity',
@@ -183,11 +200,11 @@ export const services = [
       'A sensory experience combining a relaxing massage and essential oils, for a pause and a feeling of well-being.',
       'Una experiència sensorial que combina massatge relaxant i olis essencials per afavorir la desconnexió i el benestar.'
     ),
-    prices: [price(60, 65), price(90, 85)],
+    prices: [price(60, 80), price(90, 95)],
   },
   {
     id: 'lavin-hot-stone',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-stones.webp',
     name: 'LAVIN Hot Stone',
@@ -197,11 +214,11 @@ export const services = [
       'The warmth of the stones and enveloping movements create a comforting experience that invites the body to relax.',
       'La calor de les pedres i els moviments envolvents creen una experiència reconfortant que convida a relaxar el cos i desconnectar.'
     ),
-    prices: [price(30, 40), price(60, 60)],
+    prices: [price(30, 45), price(60, 70)],
   },
   {
     id: 'four-hands-symphony',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-four.webp',
     name: 'Four Hands Symphony',
@@ -215,24 +232,83 @@ export const services = [
   },
   {
     id: 'back-neck-shoulders',
-    category: 'masajes',
+    category: 'masajes-individuales',
     section: 'individual',
     image: '/lavin/svc-back.webp',
-    name: 'Back, Neck & Shoulders',
+    name: 'Back, Neck & Shoulder Release',
     subtitle: text('Espalda, cuello y hombros', 'Back, neck and shoulders', 'Esquena, coll i espatlles'),
     description: text(
       'Un masaje focalizado para aliviar la sensación de sobrecarga y relajar las zonas que más sufren el estrés diario.',
       'A focused massage for the feeling of overload, and for the areas that carry the day.',
       'Un massatge focalitzat per alleujar la sensació de sobrecàrrega i relaxar les zones que més noten l’estrès diari.'
     ),
-    prices: [price(30, 40), price(90, 60)],
+    prices: [price(30, 40), price(45, 50)],
+  },
+  {
+    id: 'sole-harmony',
+    category: 'masajes-individuales',
+    section: 'individual',
+    image: '/lavin/botanical.webp',
+    name: 'Sole Harmony',
+    subtitle: text('Pies y piernas', 'Feet and legs', 'Peus i cames'),
+    description: text(
+      'Masaje dedicado a pies y piernas para disfrutar de descanso y una agradable sensación de ligereza.',
+      'A massage for the feet and legs, for rest and a pleasant feeling of lightness.',
+      'Massatge dedicat a peus i cames per gaudir de descans i una agradable sensació de lleugeresa.'
+    ),
+    prices: [price(45, 55), price(60, 60)],
+  },
+  {
+    id: 'couple-relax',
+    category: 'masajes-pareja',
+    section: 'couple',
+    image: '/lavin/svc-relax.webp',
+    name: 'LAVIN Couple Relax',
+    subtitle: text('Relajante para dos', 'Relaxing massage for two', 'Relaxant per a dos'),
+    description: text(
+      'Dos masajes relajantes simultáneos en un ambiente íntimo y tranquilo.',
+      'Two relaxing massages at the same time, in a quiet and private room.',
+      'Dos massatges relaxants simultanis en un ambient íntim i tranquil.'
+    ),
+    prices: [price(60, 120), price(90, 150)],
+    perCouple: true,
+  },
+  {
+    id: 'hot-stone-for-two',
+    category: 'masajes-pareja',
+    section: 'couple',
+    image: '/lavin/svc-stones.webp',
+    name: 'LAVIN Hot Stone for Two',
+    subtitle: text('Piedras calientes para dos', 'Hot stones for two', 'Pedres calentes per a dos'),
+    description: text(
+      'Masaje simultáneo con piedras calientes para compartir una experiencia reconfortante.',
+      'A simultaneous hot stone massage, shared as one comforting experience.',
+      'Massatge simultani amb pedres calentes per compartir una experiència reconfortant.'
+    ),
+    prices: [price(30, 80), price(60, 120)],
+    perCouple: true,
+  },
+  {
+    id: 'cranial-bliss-two',
+    category: 'masajes-pareja',
+    section: 'couple',
+    image: '/lavin/svc-cranial.webp',
+    name: 'Cranial Bliss for Two',
+    subtitle: text('Facial y Gua Sha para dos', 'Facial and gua sha for two', 'Facial i Gua Sha per a dos'),
+    description: text(
+      'Masaje facial, de cuello y ritual Gua Sha para dos personas.',
+      'A facial and neck massage with a gua sha ritual, for two people.',
+      'Massatge facial, de coll i ritual Gua Sha per a dues persones.'
+    ),
+    prices: [price(45, 90)],
+    perCouple: true,
   },
   {
     id: 'cranial-bliss',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'facial',
     image: '/lavin/svc-cranial.webp',
-    name: 'Cranial Bliss For One',
+    name: 'Cranial Bliss',
     subtitle: text('Ritual facial Gua Sha', 'Gua sha facial ritual', 'Ritual facial Gua Sha'),
     description: text(
       'Limpieza suave, toalla caliente, masaje de rostro, cuello y escote, piedra Gua Sha y mascarilla hidratante.',
@@ -243,10 +319,10 @@ export const services = [
   },
   {
     id: 'express-glow',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'facial',
     image: '/lavin/svc-express.webp',
-    name: 'LAVIN Express Glow For One',
+    name: 'LAVIN Express Glow',
     subtitle: text('Limpieza facial exprés', 'Express facial cleanse', 'Neteja facial exprés'),
     description: text(
       'Limpieza e hidratación con HydraFacial, masaje facial y fototerapia LED para una piel fresca, luminosa y revitalizada.',
@@ -257,7 +333,7 @@ export const services = [
   },
   {
     id: 'deep-cleanse',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'facial',
     image: '/lavin/svc-cleanse.webp',
     name: 'LAVIN Deep Cleanse',
@@ -267,11 +343,11 @@ export const services = [
       'A full treatment with cleansing, exfoliation, pore cleaning, a mask, light therapy and a facial massage adapted to the skin.',
       'Tractament complet amb higiene, exfoliació, neteja de porus, màscara, fototeràpia i massatge facial adaptat a la pell.'
     ),
-    prices: [price(60, 70)],
+    prices: [price(60, 75)],
   },
   {
     id: 'timeless-glow',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'facial',
     image: '/lavin/svc-timeless.webp',
     name: 'LAVIN Timeless Glow',
@@ -285,21 +361,21 @@ export const services = [
   },
   {
     id: 'silk-skin',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'body',
     image: '/lavin/svc-silk.webp',
     name: 'LAVIN Silk Skin',
     subtitle: text('Exfoliación corporal premium', 'Premium body exfoliation', 'Exfoliació corporal premium'),
     description: text(
-      'Renovación de la piel con exfoliación, envoltura e hidratación para una piel suave y revitalizada.',
-      'Skin renewal with exfoliation, a wrap and hydration, for skin that feels soft.',
-      'Renovació de la pell amb exfoliació, embolcall i hidratació per a una pell suau i revitalitzada.'
+      'Preparación de la piel, exfoliación corporal completa con productos naturales, retirada del producto e hidratación final.',
+      'Skin preparation, a full-body exfoliation with natural products, removal of the product and a final hydration.',
+      'Preparació de la pell, exfoliació corporal completa amb productes naturals, retirada del producte i hidratació final.'
     ),
-    prices: [price(45, 60)],
+    prices: [price(60, 75)],
   },
   {
     id: 'body-scrub',
-    category: 'rituales-faciales',
+    category: 'faciales-corporales',
     section: 'body',
     image: '/lavin/svc-scrub.webp',
     name: 'LAVIN Body Scrub',
@@ -309,40 +385,40 @@ export const services = [
       'Body exfoliation with vegetable oil, brown sugar and fruit, followed by massage and a shower.',
       'Exfoliació corporal amb oli vegetal, sucre morè i fruites, seguida de massatge i dutxa.'
     ),
-    prices: [price(45, 50)],
+    prices: [price(45, 50), price(60, 60)],
   },
   {
     id: 'sensation-bath',
-    category: 'rituales-faciales',
+    category: 'rituales-individuales',
     section: 'bath',
     image: '/lavin/svc-bath.webp',
-    name: 'Sensation Bath',
-    subtitle: text('Baño aromático privado', 'Private aromatic bath', 'Bany aromàtic privat'),
+    name: 'Sensation Bath for One',
+    subtitle: text('Baño privado', 'Private bath', 'Bany privat'),
     description: text(
-      'Baño aromático privado con sales marinas y aromas cuidadosamente seleccionados.',
-      'A private aromatic bath with sea salts and carefully chosen scents.',
-      'Bany aromàtic privat amb sals marines i aromes seleccionats amb cura.'
+      'Baño espumoso con sales marinas y aromas a elegir: Lavender Serenity, Rosemary Reset o Cinnamon Uplift.',
+      'A foaming bath with sea salts and a choice of Lavender Serenity, Rosemary Reset or Cinnamon Uplift.',
+      'Bany escumós amb sals marines i aromes a triar: Lavender Serenity, Rosemary Reset o Cinnamon Uplift.'
     ),
-    prices: [price(30, 40)],
+    prices: [price(30, 40), price(45, 50)],
   },
   {
     id: 'sensation-bath-two',
-    category: 'rituales-faciales',
+    category: 'rituales-pareja',
     section: 'bath',
     image: '/lavin/svc-bath-two.webp',
     name: 'Sensation Bath for Two',
     subtitle: text('Baño aromático compartido', 'Shared aromatic bath', 'Bany aromàtic compartit'),
     description: text(
-      'Una experiencia de baño para dos, ideal para complementar un masaje o disfrutar de un momento de intimidad y desconexión.',
-      'A bath for two, to follow a massage or to take a private pause together.',
-      'Una experiència de bany per a dues persones, ideal per complementar un massatge o gaudir d’un moment d’intimitat.'
+      'Baño aromático privado para dos con sales marinas y una selección de tres aromas: Lavender Serenity, Rosemary Reset o Cinnamon Uplift.',
+      'A private aromatic bath for two with sea salts and a choice of Lavender Serenity, Rosemary Reset or Cinnamon Uplift.',
+      'Bany aromàtic privat per a dues persones amb sals marines i una selecció de tres aromes: Lavender Serenity, Rosemary Reset o Cinnamon Uplift.'
     ),
-    prices: [price(30, 50)],
+    prices: [price(30, 50), price(45, 65)],
     perCouple: true,
   },
   {
     id: 'relax-glow',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-relax-glow.webp',
     name: 'Relax & Glow',
@@ -352,126 +428,126 @@ export const services = [
       'A 30-minute relaxing massage combined with a 45-minute gua sha facial ritual, a glass of cava and a chocolate.',
       'Massatge relaxant de 30 minuts combinat amb un ritual facial Gua Sha de 45 minuts, una copa de cava i una bombó de xocolata.'
     ),
-    prices: [price(75, 75)],
+    prices: [price(75, 85)],
   },
   {
     id: 'barcelona-zen',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-zen.webp',
     name: 'Barcelona Zen Escape',
     subtitle: text('Masaje y baño privado', 'Massage and private bath', 'Massatge i bany privat'),
     description: text(
-      'Masaje relajante combinado con un baño privado de sales aromáticas.',
-      'A relaxing massage combined with a private bath of aromatic salts.',
-      'Massatge relaxant combinat amb un bany privat de sals aromàtiques.'
+      '30 min de baño aromático privado y 30 min de masaje relajante. Incluye una copa de cava y un bombón.',
+      '30 minutes in a private aromatic bath and 30 minutes of relaxing massage. Includes a glass of cava and a chocolate.',
+      '30 min de bany aromàtic privat i 30 min de massatge relaxant. Inclou una copa de cava i una bombó.'
     ),
-    prices: [price(60, 69)],
+    prices: [price(60, 70)],
   },
   {
     id: 'hot-stone-serenity',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-hot-serenity.webp',
     name: 'Hot Stone Serenity',
     subtitle: text('Masaje y piedras calientes', 'Massage and hot stones', 'Massatge i pedres calentes'),
     description: text(
-      'Masaje relajante combinado con un masaje de piedras calientes.',
-      'A relaxing massage combined with a hot stone massage.',
-      'Massatge relaxant combinat amb un massatge de pedres calentes.'
+      '30 min de masaje con piedras calientes y 30 min de masaje relajante. Incluye cava y bombón.',
+      '30 minutes of hot stone massage and 30 minutes of relaxing massage. Includes cava and a chocolate.',
+      '30 min de massatge amb pedres calentes i 30 min de massatge relaxant. Inclou cava i bombó.'
     ),
-    prices: [price(60, 70)],
+    prices: [price(60, 75)],
   },
   {
     id: 'ultimate-bath-glow',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-bath-glow.webp',
     name: 'Ultimate Bath Glow',
     subtitle: text('Masaje, baño y facial', 'Massage, bath and facial', 'Massatge, bany i facial'),
     description: text(
-      'Masaje relajante, baño privado aromático y ritual facial Gua Sha.',
-      'A relaxing massage, a private aromatic bath and a gua sha facial ritual.',
-      'Massatge relaxant, bany privat aromàtic i ritual facial Gua Sha.'
+      '30 min de baño privado, 45 min de ritual facial Gua Sha y 30 min de masaje relajante. Incluye cava y bombones.',
+      '30 minutes in a private bath, 45 minutes of gua sha facial ritual and 30 minutes of relaxing massage. Includes cava and chocolates.',
+      '30 min de bany privat, 45 min de ritual facial Gua Sha i 30 min de massatge relaxant. Inclou cava i bombons.'
     ),
-    prices: [price(105, 97)],
+    prices: [price(105, 99)],
   },
   {
     id: 'hot-stone-glow',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-stone-glow.webp',
     name: 'Hot Stone & Glow Ritual',
     subtitle: text('Masaje, piedras y facial', 'Massage, stones and facial', 'Massatge, pedres i facial'),
     description: text(
-      'Masaje relajante, masaje de piedras calientes y ritual facial Gua Sha.',
-      'A relaxing massage, hot stone massage and a gua sha facial ritual.',
-      'Massatge relaxant, massatge de pedres calentes i ritual facial Gua Sha.'
+      'Masaje con piedras calientes, masaje relajante y ritual facial Gua Sha. Incluye cava y bombones.',
+      'Hot stone massage, relaxing massage and a gua sha facial ritual. Includes cava and chocolates.',
+      'Massatge amb pedres calentes, massatge relaxant i ritual facial Gua Sha. Inclou cava i bombons.'
     ),
-    prices: [price(105, 95)],
+    prices: [price(105, 99)],
   },
   {
     id: 'ultimate-thermal',
-    category: 'rituales-combinados',
+    category: 'rituales-individuales',
     section: 'individual',
     image: '/lavin/svc-thermal.webp',
     name: 'Ultimate Thermal Escape',
     subtitle: text('Masaje, piedras y baño', 'Massage, stones and bath', 'Massatge, pedres i bany'),
     description: text(
-      'Masaje relajante, piedras calientes y baño privado aromático.',
-      'A relaxing massage, hot stones and a private aromatic bath.',
-      'Massatge relaxant, pedres calentes i bany privat aromàtic.'
+      '30 min de baño privado, 30 min de piedras calientes y 30 min de masaje relajante. Incluye cava y bombones.',
+      '30 minutes in a private bath, 30 minutes of hot stones and 30 minutes of relaxing massage. Includes cava and chocolates.',
+      '30 min de bany privat, 30 min de pedres calentes i 30 min de massatge relaxant. Inclou cava i bombons.'
     ),
-    prices: [price(null, 99)],
+    prices: [price(90, 90)],
   },
   {
     id: 'couple-escape',
-    category: 'rituales-combinados',
+    category: 'rituales-pareja',
     section: 'couple',
     image: '/lavin/svc-couple-escape.webp',
     name: 'Barcelona Couple Escape',
     subtitle: text('Masajes y baño compartido', 'Massages and a shared bath', 'Massatges i bany compartit'),
     description: text(
-      'Dos masajes relajantes y un baño aromático compartido.',
-      'Two relaxing massages and a shared aromatic bath.',
-      'Dos massatges relaxants i un bany aromàtic compartit.'
+      '30 min de baño aromático compartido y 60 min de masajes relajantes simultáneos. Incluye cava y bombones.',
+      '30 minutes in a shared aromatic bath and 60 minutes of relaxing massages at the same time. Includes cava and chocolates.',
+      '30 min de bany aromàtic compartit i 60 min de massatges relaxants simultanis. Inclou cava i bombons.'
     ),
-    prices: [price(90, 120)],
+    prices: [price(90, 150)],
     perCouple: true,
   },
   {
     id: 'romantic-signature',
-    category: 'rituales-combinados',
+    category: 'rituales-pareja',
     section: 'couple',
     image: '/lavin/svc-romantic.webp',
     name: 'LAVIN Romantic Signature',
     subtitle: text('Masajes, piedras y baño', 'Massages, stones and a bath', 'Massatges, pedres i bany'),
     description: text(
-      'Dos masajes relajantes, piedras calientes y baño aromático compartido.',
-      'Two relaxing massages, hot stones and a shared aromatic bath.',
-      'Dos massatges relaxants, pedres calentes i bany aromàtic compartit.'
+      '30 min de baño compartido y 60 min de masaje simultáneo con piedras calientes. Incluye cava y bombones.',
+      '30 minutes in a shared bath and 60 minutes of simultaneous hot stone massage. Includes cava and chocolates.',
+      '30 min de bany compartit i 60 min de massatge simultani amb pedres calentes. Inclou cava i bombons.'
     ),
-    prices: [price(90, 129)],
+    prices: [price(90, 160)],
     perCouple: true,
   },
   {
     id: 'grande-escape',
-    category: 'rituales-combinados',
+    category: 'rituales-pareja',
     section: 'couple',
     image: '/lavin/svc-grande.webp',
-    name: 'LAVIN Grande Escape for Two',
+    name: 'LAVIN Grande Escape',
     subtitle: text('La experiencia ampliada', 'The extended experience', 'L’experiència ampliada'),
     description: text(
-      'Una experiencia ampliada que combina masajes relajantes, piedras calientes, ritual facial Gua Sha y baño compartido.',
-      'An extended experience combining relaxing massages, hot stones, a gua sha facial ritual and a shared bath.',
-      'Una experiència ampliada que combina massatges relaxants, pedres calentes, ritual facial Gua Sha i bany compartit.'
+      '30 min de baño compartido, 60 min de masaje con piedras calientes y 45 min de ritual facial Gua Sha por persona. Incluye cava y bombones.',
+      '30 minutes in a shared bath, 60 minutes of hot stone massage and 45 minutes of gua sha facial ritual per person. Includes cava and chocolates.',
+      '30 min de bany compartit, 60 min de massatge amb pedres calentes i 45 min de ritual facial Gua Sha per persona. Inclou cava i bombons.'
     ),
-    prices: [price(120, 189)],
+    prices: [price(135, 195)],
     perCouple: true,
   },
   {
     id: 'sculpt-define',
-    category: 'tratamientos-corporales',
+    category: 'faciales-corporales',
     section: 'body',
     image: '/lavin/svc-sculpt.webp',
     name: 'LAVIN Sculpt & Define',
@@ -485,7 +561,7 @@ export const services = [
   },
   {
     id: 'body-contour',
-    category: 'tratamientos-corporales',
+    category: 'faciales-corporales',
     section: 'body',
     image: '/lavin/svc-contour.webp',
     name: 'LAVIN Body Contour',
@@ -499,7 +575,7 @@ export const services = [
   },
   {
     id: 'anti-cellulite',
-    category: 'tratamientos-corporales',
+    category: 'faciales-corporales',
     section: 'body',
     image: '/lavin/cat-corporales.webp',
     name: 'LAVIN Anti-Cellulite Ritual',
@@ -510,6 +586,64 @@ export const services = [
       'Tractament manual adaptat a les zones que es volen treballar per millorar temporalment l’aspecte i la textura de la pell.'
     ),
     prices: [price(60, 85, { sessions: 6, amount: 400 })],
+  },
+  {
+    id: 'birthday-ritual',
+    category: 'celebraciones',
+    section: 'group',
+    image: '/lavin/room-rozhin.webp',
+    name: 'LAVIN Birthday Ritual for Two',
+    subtitle: text('Celebración para dos', 'Celebration for two', 'Celebració per a dos'),
+    description: text(
+      'Sala VIP con baño privado, dos masajes simultáneos de 60 min, 15 min adicionales de piedras calientes o masaje facial, cava o alternativa, aperitivos, bombones y decoración. Precio habitual 175 €, con un 20 % de descuento.',
+      'VIP room with a private bath, two simultaneous 60-minute massages, 15 extra minutes of hot stones or facial massage, cava or an alternative, appetizers, chocolates and decoration. Usual price 175 €, with 20% off.',
+      'Sala VIP amb bany privat, dos massatges simultanis de 60 min, 15 min addicionals de pedres calentes o massatge facial, cava o alternativa, aperitius, bombons i decoració. Preu habitual 175 €, amb un 20 % de descompte.'
+    ),
+    prices: [price(120, 140)],
+    perCouple: true,
+  },
+  {
+    id: 'anniversary-ritual',
+    category: 'celebraciones',
+    section: 'group',
+    image: '/lavin/svc-romantic.webp',
+    name: 'LAVIN Anniversary Ritual for Two',
+    subtitle: text('Aniversario para dos', 'Anniversary for two', 'Aniversari per a dos'),
+    description: text(
+      'Sala VIP con baño aromático privado, dos masajes de 60 min, 15 min adicionales de piedras calientes o facial, cava o alternativa, aperitivos y bombones.',
+      'VIP room with a private aromatic bath, two 60-minute massages, 15 extra minutes of hot stones or a facial, cava or an alternative, appetizers and chocolates.',
+      'Sala VIP amb bany aromàtic privat, dos massatges de 60 min, 15 min addicionals de pedres calentes o facial, cava o alternativa, aperitius i bombons.'
+    ),
+    prices: [price(120, 180)],
+    perCouple: true,
+  },
+  {
+    id: 'friends-escape',
+    category: 'celebraciones',
+    section: 'group',
+    image: '/lavin/room-lounge.webp',
+    name: 'The Friends’ Escape Signature',
+    subtitle: text('Para 4 a 6 personas', 'For 4 to 6 people', 'Per a 4 a 6 persones'),
+    description: text(
+      'Para 4 a 6 personas. Incluye masaje de 60 min, cava o alternativa, aperitivos, bombones y acceso a lounge privado. Personalizable.',
+      'For 4 to 6 people. Includes a 60-minute massage, cava or an alternative, appetizers, chocolates and access to the private lounge. It can be personalized.',
+      'Per a 4 a 6 persones. Inclou massatge de 60 min, cava o alternativa, aperitius, bombons i accés al lounge privat. Personalitzable.'
+    ),
+    prices: [price(120, 69)],
+  },
+  {
+    id: 'birthday-escape',
+    category: 'celebraciones',
+    section: 'group',
+    image: '/lavin/cat-grupo.webp',
+    name: 'The Birthday Escape',
+    subtitle: text('Cumpleaños para 4 a 6 personas', 'Birthday for 4 to 6 people', 'Aniversari per a 4 a 6 persones'),
+    description: text(
+      'Para 4 a 6 personas. Incluye baño aromático, masaje, decoración, aperitivos, cava o alternativa, bombones y detalle de cumpleaños. Duración aproximada de 180 min.',
+      'For 4 to 6 people. Includes an aromatic bath, massage, decoration, appetizers, cava or an alternative, chocolates and a birthday detail. About 180 minutes.',
+      'Per a 4 a 6 persones. Inclou bany aromàtic, massatge, decoració, aperitius, cava o alternativa, bombons i detall d’aniversari. Durada aproximada de 180 min.'
+    ),
+    prices: [price(180, 89)],
   },
 ]
 
@@ -613,8 +747,19 @@ export function getCategory(id) {
   return categories.find((category) => category.id === id) || null
 }
 
+const serviceOrder = {
+  'masajes-individuales': ['lavin-relax', 'lavin-release', 'deep-tissue-intense', 'aroma-serenity', 'lavin-hot-stone', 'four-hands-symphony', 'back-neck-shoulders', 'sole-harmony'],
+  'masajes-pareja': ['couple-relax', 'hot-stone-for-two', 'cranial-bliss-two'],
+  'rituales-individuales': ['barcelona-zen', 'hot-stone-serenity', 'relax-glow', 'ultimate-bath-glow', 'hot-stone-glow', 'ultimate-thermal', 'sensation-bath'],
+  'rituales-pareja': ['couple-escape', 'romantic-signature', 'grande-escape', 'sensation-bath-two'],
+  'faciales-corporales': ['express-glow', 'deep-cleanse', 'timeless-glow', 'cranial-bliss', 'body-scrub', 'silk-skin', 'body-contour', 'sculpt-define', 'anti-cellulite'],
+  celebraciones: ['birthday-ritual', 'anniversary-ritual', 'friends-escape', 'birthday-escape'],
+}
+
 export function servicesFor(categoryId) {
-  return services.filter((service) => service.category === categoryId)
+  const items = services.filter((service) => service.category === categoryId)
+  const order = serviceOrder[categoryId] || []
+  return [...items].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
 }
 
 export function getService(id) {

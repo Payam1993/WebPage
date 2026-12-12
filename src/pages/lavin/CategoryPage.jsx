@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams, useLocation } from 'react-router-dom'
+import { Link, Navigate, useParams, useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { aromas, formatEuro, getCategory, pick, servicesFor } from '../../lavin/catalog'
+import { aromas, formatEuro, getCategory, legacyCategories, pick, servicesFor } from '../../lavin/catalog'
 import { reserveWhatsapp, whatsappLink } from '../../lavin/studio'
 
 const sectionOrder = {
-  masajes: ['individual'],
-  'rituales-faciales': ['facial', 'body', 'bath'],
-  'rituales-combinados': ['individual', 'couple'],
-  'tratamientos-corporales': ['body'],
+  'faciales-corporales': ['facial', 'body'],
 }
 
 const AromaMark = ({ id }) => {
@@ -125,7 +122,7 @@ const CategoryPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
   const category = getCategory(categoryId)
-  const items = servicesFor(categoryId)
+  const items = category ? servicesFor(categoryId) : []
 
   useEffect(() => {
     if (!location.hash) return undefined
@@ -134,6 +131,14 @@ const CategoryPage = () => {
     }, 60)
     return () => window.clearTimeout(timer)
   }, [location.hash, categoryId])
+
+  const legacyTarget = legacyCategories[categoryId]
+  if (legacyTarget) {
+    const target = categoryId === 'rituales-combinados' && location.hash === '#para-dos'
+      ? '/experiencias/rituales-pareja'
+      : legacyTarget
+    return <Navigate to={`${target}${categoryId === 'rituales-combinados' ? '' : location.hash}`} replace />
+  }
 
   if (!category) {
     return (
@@ -145,17 +150,14 @@ const CategoryPage = () => {
   }
 
   const titles = {
-    individual: categoryId === 'rituales-combinados' ? copy.category.ritualsOne : copy.category.individual,
     facial: copy.category.facial,
-    body: categoryId === 'tratamientos-corporales' ? copy.category.treatments : copy.category.body,
-    bath: copy.category.bath,
-    couple: copy.category.ritualsTwo,
+    body: copy.category.body,
   }
 
-  const groups = (sectionOrder[categoryId] || []).map((section) => ({
+  const groups = (sectionOrder[categoryId] || ['all']).map((section) => ({
     section,
     title: titles[section],
-    items: items.filter((item) => item.section === section),
+    items: section === 'all' ? items : items.filter((item) => item.section === section),
   })).filter((group) => group.items.length)
 
   const inquireText = categoryId === 'complementos' ? copy.category.inquireExtra : copy.category.inquire
@@ -193,7 +195,8 @@ const CategoryPage = () => {
         )}
 
         {groups.map((group, index) => (
-          <div key={group.section} id={group.section === 'couple' ? 'para-dos' : group.section} className="service-group">
+          <div key={group.section} id={group.section} className="service-group">
+            {group.title && (
             <div className="service-group-head">
               <h2>
                 <span className="section-index">{chapter}.{index + 1}</span>
@@ -205,6 +208,7 @@ const CategoryPage = () => {
                 </svg>
               </span>
             </div>
+            )}
             <ul>
               {group.items.map((service) => (
                 <li key={service.id} id={service.id}>
@@ -216,8 +220,9 @@ const CategoryPage = () => {
         ))}
 
         {category.disclaimer && <p className="disclaimer">{pick(category.disclaimer, language)}</p>}
+        {category.note && <p className="disclaimer">{pick(category.note, language)}</p>}
 
-        {categoryId === 'rituales-faciales' && (
+        {category.aromas && (
           <div className="aroma-block">
             <h2><span>{copy.category.aromaTitle}</span></h2>
             <ul>

@@ -20,7 +20,7 @@ export function defaultSiteContent() {
     offers: [
       {
         id: 'rituales',
-        href: '/experiencias/rituales-combinados',
+        href: '/experiencias/rituales-individuales',
         image: '/lavin/offer-ritual.webp',
         title: text('Rituales especiales', 'Special rituals', 'Rituals especials'),
         discount: '25%',
@@ -28,7 +28,7 @@ export function defaultSiteContent() {
       },
       {
         id: 'pareja',
-        href: '/experiencias/rituales-combinados#para-dos',
+        href: '/experiencias/rituales-pareja',
         image: '/lavin/offer-couple.webp',
         title: text('Experiencias en pareja', 'Experiences for two', 'Experiències en parella'),
         discount: '20%',
