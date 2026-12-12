@@ -52,8 +52,11 @@ const Navbar = () => {
     if (!open) return undefined
     const previous = document.activeElement
     const panel = menuRef.current
-    const focusable = panel?.querySelectorAll('a, button')
-    focusable?.[0]?.focus()
+    const focusable = [
+      toggleRef.current,
+      ...(panel?.querySelectorAll('a, button') ?? []),
+    ].filter(Boolean)
+    toggleRef.current?.focus()
 
     const onKey = (event) => {
       if (event.key === 'Escape') {
@@ -176,33 +179,46 @@ const Navbar = () => {
         <div className="mobile-panel" id={menuId} ref={menuRef} role="dialog" aria-modal="true" aria-label={copy.nav.menu}>
           <nav>
             {links.map((link) => (
-              <span key={link.to} className="mobile-link">
-                <NavLink to={link.to} onClick={() => setOpen(false)}>
+              <div key={link.to} className="mobile-link">
+                <NavLink
+                  to={link.to}
+                  end={link.end}
+                  className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+                  onClick={() => setOpen(false)}
+                >
                   {link.label}
                 </NavLink>
-                {link.children?.map((child) => (
-                  <Link key={child.to} className="nav-sub" to={child.to} onClick={() => setOpen(false)}>
-                    {child.label}
-                  </Link>
-                ))}
-              </span>
+                {link.children && (
+                  <div className="mobile-subs">
+                    {link.children.map((child) => (
+                      <Link key={child.to} className="nav-sub" to={child.to} onClick={() => setOpen(false)}>
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
-          <div className="mobile-langs">
-            {languages.map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                className={language === item.code ? 'is-active' : ''}
-                onClick={() => changeLanguage(item.code)}
-              >
-                {item.name}
-              </button>
-            ))}
+          <div className="mobile-foot">
+            <div className="mobile-langs" role="group" aria-label={copy.nav.language}>
+              {languages.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  className={language === item.code ? 'is-active' : ''}
+                  aria-pressed={language === item.code}
+                  aria-label={item.name}
+                  onClick={() => changeLanguage(item.code)}
+                >
+                  {item.code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <Link to="/experiencias" className="gold-pill mobile-book" onClick={() => setOpen(false)}>
+              {copy.home.cta}
+            </Link>
           </div>
-          <Link to="/experiencias" className="mobile-book" onClick={() => setOpen(false)}>
-            {copy.home.cta}
-          </Link>
         </div>
       )}
     </header>
