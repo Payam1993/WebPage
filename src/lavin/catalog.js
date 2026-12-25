@@ -442,7 +442,7 @@ export const services = [
       '30 minutes in a private aromatic bath and 30 minutes of relaxing massage. Includes a glass of cava and a chocolate.',
       '30 min de bany aromàtic privat i 30 min de massatge relaxant. Inclou una copa de cava i una bombó.'
     ),
-    prices: [price(60, 70)],
+    prices: [price(60, 70), price(90, 90)],
   },
   {
     id: 'hot-stone-serenity',
