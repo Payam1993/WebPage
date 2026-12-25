@@ -60,7 +60,7 @@ export function defaultSiteContent() {
         lead: text(lavinCopy.es.estudio.lead, lavinCopy.en.estudio.lead, lavinCopy.ca.estudio.lead),
       },
       about: {
-        image: '/lavin/room-burgundy.webp',
+        image: '/lavin/about/header.png',
         eyebrow: text(lavinCopy.es.about.eyebrow, lavinCopy.en.about.eyebrow, lavinCopy.ca.about.eyebrow),
         titleA: text(lavinCopy.es.about.titleA, lavinCopy.en.about.titleA, lavinCopy.ca.about.titleA),
         titleB: text(lavinCopy.es.about.titleB, lavinCopy.en.about.titleB, lavinCopy.ca.about.titleB),

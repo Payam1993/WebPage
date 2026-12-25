@@ -1343,6 +1343,163 @@ body.lavin-menu-open {
   border-radius: 12px;
 }
 
+.about-hero {
+  min-height: 62svh;
+}
+
+.about-hero > img {
+  object-position: center 42%;
+}
+
+.about-page {
+  padding: 3.5rem 6vw 5rem;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 236, 0.72), rgba(248, 236, 216, 0.88)),
+    url(/lavin/botanical.webp) center / cover;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 3.5rem;
+  align-items: start;
+}
+
+.about-split h2,
+.about-rooms-head h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--lavin-ink);
+}
+
+.about-split p,
+.about-rooms-head p,
+.about-room-card > p {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--lavin-ink);
+}
+
+.about-hands {
+  margin: 1.25rem 0 0;
+}
+
+.about-hands img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.about-hands figcaption {
+  margin-top: 0.7rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  text-align: center;
+  color: #6b5340;
+}
+
+.about-rooms {
+  margin: 3.5rem 0;
+}
+
+.about-rooms-head {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.about-rooms-head h2 {
+  font-style: italic;
+}
+
+.about-room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.about-room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 1.25rem;
+  border: 1px solid rgba(176, 132, 72, 0.55);
+  border-radius: 22px;
+  background: rgba(255, 248, 236, 0.72);
+  overflow: hidden;
+  text-align: center;
+}
+
+.about-room-photo {
+  position: relative;
+  width: 100%;
+}
+
+.about-room-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.about-room-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.4rem 0.8rem 0.9rem;
+  background: linear-gradient(180deg, rgba(19, 12, 8, 0), rgba(19, 12, 8, 0.78));
+  color: var(--lavin-ivory);
+}
+
+.about-room-name h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lavin-ivory);
+}
+
+.about-room-name p {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+.about-room-portrait {
+  width: 92px;
+  height: 92px;
+  margin: 1rem 0 0.85rem;
+  border: 2px solid #c4a05a;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.about-room-card > p {
+  margin: 0;
+  padding: 0 1rem;
+  font-size: 0.98rem;
+}
+
+.about-close {
+  margin-top: 1rem;
+}
+
+.about-quote {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.about-quote-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.7rem !important;
+  line-height: 1.2;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -1556,8 +1713,12 @@ body.lavin-menu-open {
     grid-template-columns: 1fr 1fr;
   }
   .about-layout,
+  .about-split,
   .philosophy {
     grid-template-columns: 1fr;
+  }
+  .about-room-grid {
+    grid-template-columns: 1fr 1fr;
   }
   .philosophy-copy {
     border-left: 0;
@@ -1622,7 +1783,8 @@ body.lavin-menu-open {
   .footer-grid,
   .gallery-block ul,
   .space-photos,
-  .space-photos.is-single {
+  .space-photos.is-single,
+  .about-room-grid {
     grid-template-columns: 1fr;
   }
   .exp-card {
@@ -1641,6 +1803,7 @@ body.lavin-menu-open {
   .space-page,
   .gallery-block,
   .about-layout,
+  .about-page,
   .contact-grid {
     margin-left: 0;
     padding-left: 1.25rem;

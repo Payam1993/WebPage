@@ -1,54 +1,105 @@
-import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
-import { readField } from '../../lavin/siteContent'
-import { useSiteContent } from '../../lavin/SiteContentContext'
 
 const AboutPage = () => {
   const { language } = useLanguage()
   const copy = useLavinCopy(language)
-  const page = useSiteContent().pages.about
+  const about = copy.about
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero about-hero">
         <img
-          src={page.image}
-          alt="Sala de tratamiento de Lavin"
-          width="1600"
-          height="900"
+          src="/lavin/about/header.png"
+          alt="El equipo de Lavin"
+          width="2172"
+          height="724"
           fetchPriority="high"
         />
         <div className="page-hero-scrim" />
         <div className="page-hero-copy">
-          <p className="eyebrow">{readField(page.eyebrow, language)}</p>
+          <p className="eyebrow">{about.eyebrow}</p>
           <h1>
-            <span>{readField(page.titleA, language)}</span>
-            <span className="italic">{readField(page.titleB, language)}</span>
+            <span>{about.titleA}</span>
+            <span>{about.titleB}</span>
           </h1>
         </div>
       </section>
 
-      <section className="about-layout">
-        <div>
-          <p>{readField(page.lead, language)}</p>
-          <h2>{copy.about.approach}</h2>
-          <p className="approach-title">{copy.about.approachTitle}</p>
-          <p>{copy.about.p2}</p>
-          <p>{copy.about.p3}</p>
-          <p>{copy.about.p4}</p>
-          <Link to="/el-estudio/espacio" className="text-link">{copy.about.studioLink}</Link>
+      <section className="about-page">
+        <div className="about-split">
+          <article>
+            <h2>{about.historyTitle}</h2>
+            {about.history.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </article>
+          <article>
+            <h2>{about.meaningTitle}</h2>
+            {about.meaning.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <figure className="about-hands">
+              <img
+                src="/lavin/about/hands.png"
+                alt={about.handsCaption}
+                width="1086"
+                height="1448"
+                loading="lazy"
+              />
+              <figcaption>{about.handsCaption}</figcaption>
+            </figure>
+          </article>
         </div>
-        <figure>
-          <img
-            src="/lavin/about-visit.webp"
-            alt={copy.about.caption}
-            width="1086"
-            height="1448"
-            loading="lazy"
-          />
-          <figcaption>{copy.about.caption}</figcaption>
-        </figure>
+
+        <section className="about-rooms" aria-labelledby="about-rooms-title">
+          <div className="about-rooms-head">
+            <h2 id="about-rooms-title">{about.roomsTitle}</h2>
+            <p>{about.roomsLead}</p>
+          </div>
+          <div className="about-room-grid">
+            {about.rooms.map((room) => (
+              <article key={room.id} className="about-room-card">
+                <div className="about-room-photo">
+                  <img src={room.photo} alt={room.name} width="1024" height="1024" loading="lazy" />
+                  <div className="about-room-name">
+                    <h3>{room.name}</h3>
+                    <p>{room.composer}</p>
+                  </div>
+                </div>
+                <img
+                  className="about-room-portrait"
+                  src={room.portrait}
+                  alt={room.composer}
+                  width="161"
+                  height="161"
+                  loading="lazy"
+                />
+                <p>{room.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="about-split about-close">
+          <article>
+            <h2>{about.familyTitle}</h2>
+            {about.family.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </article>
+          <article>
+            <h2>{about.philosophyTitle}</h2>
+            {about.philosophy.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <blockquote className="about-quote">
+              <p className="about-quote-title">{about.quoteTitle}</p>
+              <p>{about.quote}</p>
+              <p>{about.quoteClose}</p>
+            </blockquote>
+          </article>
+        </div>
       </section>
     </>
   )
