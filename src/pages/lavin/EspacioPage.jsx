@@ -5,11 +5,11 @@ import { pick, rooms } from '../../lavin/catalog'
 
 const photos = {
   rozhin: ['/lavin/espacio/rozhin-1.jpg', '/lavin/espacio/rozhin-2.jpg'],
-  agrin: ['/lavin/espacio/agrin.jpg'],
-  shevin: ['/lavin/espacio/shevin.jpg'],
-  lounge: ['/lavin/room-lounge.webp'],
-  nehin: ['/lavin/espacio/nehin.jpg'],
-  reception: ['/lavin/espacio/recepcion.jpg'],
+  agrin: ['/lavin/espacio/agrin-1.jpg', '/lavin/espacio/agrin-2.jpg'],
+  shevin: ['/lavin/espacio/shevin-1.jpg', '/lavin/espacio/shevin-2.jpg'],
+  lounge: ['/lavin/espacio/lounge-1.jpg', '/lavin/espacio/lounge-2.jpg'],
+  nehin: ['/lavin/espacio/nehin-1.jpg', '/lavin/espacio/nehin-2.jpg'],
+  reception: ['/lavin/espacio/recepcion-1.jpg', '/lavin/espacio/recepcion-2.jpg'],
 }
 
 const EspacioPage = () => {
@@ -22,7 +22,7 @@ const EspacioPage = () => {
     <>
       <section className="page-hero short">
         <img
-          src="/lavin/espacio/recepcion.jpg"
+          src="/lavin/espacio/recepcion-2.jpg"
           alt="Recepción de Lavin"
           width="1024"
           height="1024"
