@@ -27,7 +27,7 @@ const AboutPage = () => {
       </section>
 
       <section className="about-page">
-        <div className="about-split">
+        <div className="about-split about-story">
           <article>
             <h2>{about.historyTitle}</h2>
             {about.history.map((paragraph) => (

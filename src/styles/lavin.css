@@ -1383,23 +1383,70 @@ body.lavin-menu-open {
   color: var(--lavin-ink);
 }
 
+.about-story {
+  position: relative;
+  gap: 2.5rem 4.5rem;
+}
+
+.about-story::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 50%;
+  width: 1px;
+  background: rgba(176, 132, 72, 0.7);
+  transform: translateX(-50%);
+}
+
+.about-story::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: #b08448;
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+.about-story p {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .about-hands {
-  margin: 1.25rem 0 0;
+  margin: 1.15rem 0 0;
 }
 
 .about-hands img {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: 14px;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 38%;
+  border-radius: 12px;
 }
 
 .about-hands figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
   margin-top: 0.7rem;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
   text-align: center;
   color: #6b5340;
+}
+
+.about-hands figcaption::before,
+.about-hands figcaption::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: #b08448;
 }
 
 .about-rooms {
@@ -1717,6 +1764,10 @@ body.lavin-menu-open {
   .philosophy {
     grid-template-columns: 1fr;
   }
+  .about-story::before,
+  .about-story::after {
+    display: none;
+  }
   .about-room-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1803,6 +1854,10 @@ body.lavin-menu-open {
   .space-page,
   .gallery-block,
   .about-layout,
+  .about-hands figcaption::before,
+  .about-hands figcaption::after {
+    width: 22px;
+  }
   .about-page,
   .contact-grid {
     margin-left: 0;
