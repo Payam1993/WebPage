@@ -9,6 +9,7 @@ import HomePage from './pages/lavin/HomePage'
 import ExperienciasPage from './pages/lavin/ExperienciasPage'
 import CategoryPage from './pages/lavin/CategoryPage'
 import EstudioPage from './pages/lavin/EstudioPage'
+import EspacioPage from './pages/lavin/EspacioPage'
 import AboutPage from './pages/lavin/AboutPage'
 import GiftsPage from './pages/lavin/GiftsPage'
 import ClubPage from './pages/lavin/ClubPage'
@@ -38,6 +39,7 @@ function AppContent() {
               <Route path="/experiencias" element={<ExperienciasPage />} />
               <Route path="/experiencias/:categoryId" element={<CategoryPage />} />
               <Route path="/el-estudio" element={<EstudioPage />} />
+              <Route path="/el-estudio/espacio" element={<EspacioPage />} />
               <Route path="/sobre-nosotros" element={<AboutPage />} />
               <Route path="/tarjetas-de-regalo" element={<GiftsPage />} />
               <Route path="/club-lavin" element={<ClubPage />} />

@@ -1245,6 +1245,59 @@ body.lavin-menu-open {
   font-style: italic;
 }
 
+.space-page {
+  padding: 3.5rem 6vw 5rem;
+}
+
+.space-floor + .space-floor {
+  margin-top: 3.5rem;
+}
+
+.space-room {
+  margin-bottom: 3rem;
+}
+
+.space-room-copy {
+  max-width: 42rem;
+  margin-bottom: 1rem;
+}
+
+.space-room h3 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.space-kicker {
+  margin: 0.25rem 0 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #a6843f;
+}
+
+.space-room-copy p:last-child {
+  margin: 0;
+  max-width: 42rem;
+  line-height: 1.65;
+}
+
+.space-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.space-photos.is-single {
+  grid-template-columns: minmax(0, 42rem);
+}
+
+.space-photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
 .room-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1567,7 +1620,9 @@ body.lavin-menu-open {
   .room-grid,
   .contact-grid,
   .footer-grid,
-  .gallery-block ul {
+  .gallery-block ul,
+  .space-photos,
+  .space-photos.is-single {
     grid-template-columns: 1fr;
   }
   .exp-card {
@@ -1583,6 +1638,7 @@ body.lavin-menu-open {
   .plain-page,
   .service-body,
   .rooms,
+  .space-page,
   .gallery-block,
   .about-layout,
   .contact-grid {

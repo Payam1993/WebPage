@@ -37,7 +37,7 @@ const AboutPage = () => {
           <p>{copy.about.p2}</p>
           <p>{copy.about.p3}</p>
           <p>{copy.about.p4}</p>
-          <Link to="/el-estudio" className="text-link">{copy.about.studioLink}</Link>
+          <Link to="/el-estudio/espacio" className="text-link">{copy.about.studioLink}</Link>
         </div>
         <figure>
           <img

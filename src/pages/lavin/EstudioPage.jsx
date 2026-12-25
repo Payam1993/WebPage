@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { readField } from '../../lavin/siteContent'
@@ -13,12 +13,16 @@ const EstudioPage = () => {
 
   useEffect(() => {
     const id = location.hash.replace('#', '')
-    if (!id) return undefined
+    if (!id || id === 'espacio') return undefined
     const timer = window.setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ block: 'start' })
     }, 60)
     return () => window.clearTimeout(timer)
   }, [location.hash])
+
+  if (location.hash === '#espacio') {
+    return <Navigate to="/el-estudio/espacio" replace />
+  }
 
   return (
     <>

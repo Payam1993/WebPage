@@ -28,7 +28,7 @@ const Navbar = () => {
       label: copy.nav.estudio,
       children: [
         { to: '/el-estudio#filosofia', label: copy.nav.philosophy },
-        { to: '/el-estudio#espacio', label: copy.nav.space },
+        { to: '/el-estudio/espacio', label: copy.nav.space },
       ],
     },
     { to: '/sobre-nosotros', label: copy.nav.about },
