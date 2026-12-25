@@ -74,7 +74,7 @@ export function defaultSiteContent() {
         lead: text(lavinCopy.es.gifts.lead, lavinCopy.en.gifts.lead, lavinCopy.ca.gifts.lead),
       },
       club: {
-        image: '/lavin/room-lounge.webp',
+        image: '/lavin/club/banner.png',
         eyebrow: text(lavinCopy.es.club.eyebrow, lavinCopy.en.club.eyebrow, lavinCopy.ca.club.eyebrow),
         titleA: text(lavinCopy.es.club.titleA, lavinCopy.en.club.titleA, lavinCopy.ca.club.titleA),
         titleB: text(lavinCopy.es.club.titleB, lavinCopy.en.club.titleB, lavinCopy.ca.club.titleB),
