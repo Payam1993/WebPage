@@ -32,7 +32,9 @@ const ContactPage = () => {
       <section className="contact-grid">
         <div>
           <h2>{copy.contact.address}</h2>
-          {studio.address.map((line) => <p key={line}>{line}</p>)}
+          <a className="contact-address" href={studio.maps} target="_blank" rel="noopener noreferrer">
+            {studio.address.map((line) => <span key={line}>{line}</span>)}
+          </a>
           <a href={studio.maps} target="_blank" rel="noopener noreferrer">{copy.contact.directions}</a>
         </div>
         <div>

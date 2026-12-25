@@ -4,7 +4,7 @@ export const studio = {
   whatsapp: 'https://wa.me/34691846476',
   email: 'lavinmasajebcn@gmail.com',
   address: ['Gran Vía de las Corts Catalanes 649', '08010 Barcelona'],
-  maps: 'https://www.google.com/maps/search/?api=1&query=Gran+Via+de+las+Corts+Catalanes+649%2C+08010+Barcelona',
+  maps: 'https://maps.app.goo.gl/AShUzy2jxFsWJaiEA',
   hours: {
     es: 'Lun – Sáb: 9:00 – 22:00\nDom: 9:00 – 20:00',
     en: 'Mon – Sat: 9:00 – 22:00\nSun: 9:00 – 20:00',

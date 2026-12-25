@@ -21,9 +21,11 @@ const Footer = () => {
         <div>
           <h2>{copy.footer.visit}</h2>
           <address>
-            {studio.address.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
+            <a className="footer-address" href={studio.maps} target="_blank" rel="noopener noreferrer">
+              {studio.address.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </a>
             <a href={studio.maps} target="_blank" rel="noopener noreferrer">
               {copy.contact.directions}
             </a>
