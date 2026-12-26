@@ -42,6 +42,15 @@ export const lavinCopy = {
       giftBandTitle: 'Regala una experiencia Lavin',
       giftBandLead: 'Elige un ritual o un importe. El estudio confirma la compra y el canje.',
       giftCta: 'Tarjetas de regalo',
+      reviewsTitle: 'Lo que dicen nuestros clientes',
+      reviewsExample: 'Reseñas de ejemplo',
+      reviewsGoogle: 'Ver reseñas en Google',
+      reviewsOriginal: {
+        en: 'Texto original en inglés',
+        es: 'Texto original en español',
+        ca: 'Texto original en catalán',
+      },
+      reviewsRating: '{rating} de 5 estrellas',
     },
     experiencias: {
       eyebrow: 'Nuestras experiencias',
@@ -292,6 +301,15 @@ export const lavinCopy = {
       giftBandTitle: 'Give a Lavin experience',
       giftBandLead: 'Choose a ritual or an amount. The studio confirms purchase and redemption.',
       giftCta: 'Gift cards',
+      reviewsTitle: 'What our clients say',
+      reviewsExample: 'Example reviews',
+      reviewsGoogle: 'See reviews on Google',
+      reviewsOriginal: {
+        en: 'Original English text',
+        es: 'Original Spanish text',
+        ca: 'Original Catalan text',
+      },
+      reviewsRating: '{rating} out of 5 stars',
     },
     experiencias: {
       eyebrow: 'Our experiences',
@@ -542,6 +560,15 @@ export const lavinCopy = {
       giftBandTitle: 'Regala una experiència Lavin',
       giftBandLead: 'Tria un ritual o un import. L’estudi confirma la compra i el bescanvi.',
       giftCta: 'Targetes regal',
+      reviewsTitle: 'El que diuen els nostres clients',
+      reviewsExample: 'Ressenyes d’exemple',
+      reviewsGoogle: 'Veure ressenyes a Google',
+      reviewsOriginal: {
+        en: 'Text original en anglès',
+        es: 'Text original en castellà',
+        ca: 'Text original en català',
+      },
+      reviewsRating: '{rating} de 5 estrelles',
     },
     experiencias: {
       eyebrow: 'Les nostres experiències',

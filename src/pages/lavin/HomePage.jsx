@@ -3,6 +3,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { useLavinCopy } from '../../lavin/copy'
 import { readField } from '../../lavin/siteContent'
 import { useSiteContent } from '../../lavin/SiteContentContext'
+import ReviewPanel from '../../components/ReviewPanel'
 
 const HomePage = () => {
   const { language } = useLanguage()
@@ -61,12 +62,13 @@ const HomePage = () => {
 
       <section className="gift-band">
         <img src="/lavin/room-burgundy.webp" alt="" width="1600" height="900" loading="lazy" />
-        <div>
+        <div className="gift-band-copy">
           <p className="eyebrow">{copy.home.giftEyebrow}</p>
           <h2>{copy.home.giftBandTitle}</h2>
           <p>{copy.home.giftBandLead}</p>
           <Link to="/tarjetas-de-regalo" className="gold-pill">{copy.home.giftCta}</Link>
         </div>
+        <ReviewPanel copy={copy} language={language} />
       </section>
     </>
   )

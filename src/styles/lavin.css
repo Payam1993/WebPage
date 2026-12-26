@@ -750,12 +750,126 @@ body.lavin-menu-open {
 }
 
 .studio-split > div,
-.gift-band > div {
+.gift-band-copy {
   position: relative;
   z-index: 1;
   width: min(560px, calc(100% - 3rem));
   margin: 4rem 6vw;
   padding: 1.5rem 0;
+}
+
+.gift-band {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  align-items: center;
+  gap: 2rem;
+  padding: 4.5rem 6vw;
+}
+
+.gift-band-copy {
+  width: min(560px, 100%);
+  margin: 0;
+}
+
+.review-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1.7rem 1.5rem 1.5rem;
+  border: 1px solid rgba(196, 160, 90, 0.85);
+  border-radius: 22px;
+  background: rgba(28, 14, 12, 0.72);
+  text-align: center;
+  color: var(--lavin-ivory);
+}
+
+.review-panel h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+  line-height: 1.15;
+  color: var(--lavin-ivory);
+}
+
+.review-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.22rem;
+  margin: 0.9rem 0 0;
+  color: var(--lavin-gold);
+  font-size: 1.28rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.review-quotes {
+  display: grid;
+  margin: 1rem 0 0.7rem;
+}
+
+.review-quotes blockquote {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.review-quotes blockquote.is-active {
+  opacity: 1;
+}
+
+.review-quotes p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.35;
+}
+
+.review-quotes footer,
+.review-example,
+.review-original {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 245, 232, 0.78);
+}
+
+.review-original.is-empty {
+  visibility: hidden;
+}
+
+.review-panel.is-empty .review-google {
+  margin-top: 0;
+}
+
+.review-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  margin-top: 1rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid rgba(221, 180, 107, 0.85);
+  border-radius: 999px;
+  color: var(--lavin-ivory);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.review-google-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285f4;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .studio-split::after,
@@ -2121,6 +2235,18 @@ body.lavin-menu-open {
     padding-left: 0;
     border-top: 1px solid rgba(176, 132, 72, 0.75);
     padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .gift-band {
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: 1.4rem;
+    padding: 3.2rem 1.25rem 2.4rem;
+  }
+  .gift-band-copy {
+    width: 100%;
   }
 }
 
