@@ -2242,6 +2242,31 @@ body.lavin-menu-open {
     width: auto;
     margin: 6.5rem 0 2.5rem;
   }
+  .about-hero {
+    display: block;
+    min-height: 0;
+    padding-top: calc(76px + env(safe-area-inset-top));
+    background: var(--lavin-dark);
+  }
+  .about-hero > img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+  .about-hero .page-hero-scrim {
+    display: none;
+  }
+  .about-hero .page-hero-copy {
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.45rem;
+  }
+  .about-hero h1 {
+    font-size: 2.15rem;
+  }
   .footer-base {
     flex-direction: column;
   }
